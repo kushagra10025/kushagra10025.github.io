@@ -1,0 +1,57 @@
+{{- with site.GetPage "/games" }}
+{{- with $games := hugo.Data.games.games }}
+{{- $page := site.GetPage "/games" }}
+<section id="games" class="section games" style="--count: {{ len $games }}">
+  <div class="games-stage">
+    <div class="games-head">
+      <header class="section-head">
+        <h2>{{ $page.Title }}</h2>
+        <span class="games-count"></span>
+      </header>
+      <div class="games-intro">{{ $page.Content }}</div>
+      <div class="games-info" aria-live="polite"></div>
+    </div>
+    <ol class="games-list">
+      {{- range $games }}
+      {{- $game := partial "game-identity.html" . }}
+      <li class="game">
+        {{- /* games.js upgrades this to a button; without it there is nothing to press. */}}
+        <span class="disc" data-title="{{ .title }}" data-game="{{ $game.slug }}" style="--hue: {{ $game.hue }}">
+          <span class="disc-body">
+            <span class="disc-face">
+              {{- with .cover }}
+              {{- with resources.Get . }}
+              {{- $img := .Fit "400x400 webp q80" }}
+              <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy">
+              {{- else }}
+              {{- errorf "data/games.yaml: cover %q not found in assets/" . }}
+              {{- end }}
+              {{- end }}
+            </span>
+            <span class="disc-sheen"></span>
+            {{- if not .cover }}
+            <span class="disc-print"><span class="disc-label">{{ .title }}</span></span>
+            {{- end }}
+          </span>
+        </span>
+        <div class="game-text">
+          <h3>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+          {{- with strings.Trim (delimit (slice (string (.year | default "")) (.genre | default "")) " · ") " ·" }}
+          <p class="meta">{{ . }}</p>
+          {{- end }}
+          <p class="blurb">{{ .blurb }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+  <p class="game-note" role="status"></p>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <filter id="pencil">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+    </filter>
+  </svg>
+</section>
+{{- end }}
+{{- end }}

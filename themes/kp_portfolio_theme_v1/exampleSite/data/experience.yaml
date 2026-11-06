@@ -1,0 +1,14 @@
+# Most recent first. The hero plate reads the first role.
+roles:
+  - title: Game Developer
+    company: Your Studio
+    period: Jan 2024 – Present
+    location: Your City
+    summary: One line on the role.
+    highlights:
+      - stat: 3×
+        label: Faster builds
+        title: Something with a number
+        description: A line on what you did and why it mattered.
+      - Something you shipped.
+      - Something else you shipped.

@@ -1,0 +1,28 @@
+{{- /* Fails the build when an exact palette colour can't be read: text tokens need 4.5:1 on every surface, in
+       both themes. Takes dict "title" and "palette". A surface left to the hue uses its fixed lightness from
+       game-palettes.css as luminance, so that case is close rather than exact. Only #rrggbb values are checked. */ -}}
+{{- $title := .title -}}
+{{- $palette := .palette | default dict -}}
+{{- $surfaces := dict "ground" (slice 0.729 0.0041) "ground-raised" (slice 0.636 0.008) "panel" (slice 0.83 0.0156) -}}
+{{- range $token := slice "text" "muted" "brass" "patina" "ember" "moss" "violet" -}}
+  {{- with index $palette $token -}}
+    {{- $colours := cond (reflect.IsSlice .) . (slice . .) -}}
+    {{- range $i, $theme := slice "day" "night" -}}
+      {{- $colour := index $colours $i -}}
+      {{- if findRE `^#[0-9a-fA-F]{6}$` $colour -}}
+        {{- $text := partial "luminance.html" $colour -}}
+        {{- range $name, $default := $surfaces -}}
+          {{- $back := index $default $i -}}
+          {{- with index $palette $name -}}
+            {{- $own := cond (reflect.IsSlice .) (index . $i) . -}}
+            {{- if findRE `^#[0-9a-fA-F]{6}$` $own -}}{{- $back = partial "luminance.html" $own -}}{{- end -}}
+          {{- end -}}
+          {{- $ratio := div (add (math.Max $text $back) 0.05) (add (math.Min $text $back) 0.05) -}}
+          {{- if lt $ratio 4.5 -}}
+            {{- errorf "data/games.yaml: %s's %s %s is %.2f:1 on %s in %s mode, and text needs 4.5:1. Give it [day, night] values." $title $token $colour $ratio $name $theme -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

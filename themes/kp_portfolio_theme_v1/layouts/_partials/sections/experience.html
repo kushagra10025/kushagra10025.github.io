@@ -1,0 +1,148 @@
+{{- with site.GetPage "/experience" }}
+<section id="experience" class="section">
+  <header class="section-head">
+    <h2>{{ .Title }}</h2>
+  </header>
+  <div class="lede">{{ .Content }}</div>
+
+  {{- /* A stop opens its role's panel below. Without JavaScript every panel stays open and the stops are anchors. */}}
+  {{- $roles := hugo.Data.experience.roles }}
+  {{- $open := 0 }}
+  {{- range $roles }}{{ if or .summary .highlights }}{{ $open = add $open 1 }}{{ end }}{{ end }}
+  {{- if gt $open 1 }}
+  <p class="lane-hint" hidden>Pick a role to see what it involved</p>
+  {{- end }}
+  <ol class="lane">
+    {{- range $i, $role := $roles }}
+    <li>
+      <h3>{{ if or .summary .highlights }}<a href="#role-{{ $i }}" data-role>{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+      <p class="lane-company">{{ .company }}</p>
+      <p class="meta">{{ .period }}{{ with .location }} · {{ . }}{{ end }}</p>
+      {{- if or .summary .highlights }}
+      <span class="lane-cue" aria-hidden="true"></span>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+  <div class="role-panels">
+    {{- range $i, $role := $roles }}
+    {{- if or .summary .highlights }}
+
+    {{- /* Highlights with a stat, label or title become cards; text-only ones share a single card. */}}
+    {{- $cards := slice }}
+    {{- $notes := slice }}
+    {{- range .highlights }}
+      {{- $h := . }}
+      {{- if not (reflect.IsMap $h) }}{{ $h = dict "description" $h }}{{ end }}
+      {{- $url := "" }}
+      {{- with $h.project }}
+        {{- $slug := . }}
+        {{- with site.GetPage (printf "/projects/%s" $slug) }}
+          {{- $url = .RelPermalink }}
+        {{- else }}
+          {{- errorf "data/experience.yaml: a highlight names project %q, but content/projects/%s.md does not exist" $slug $slug }}
+        {{- end }}
+      {{- end }}
+      {{- $h = dict "stat" $h.stat "label" $h.label "title" $h.title "description" ($h.description | default $h.text) "url" $url }}
+      {{- if or $h.stat $h.label $h.title }}
+        {{- $cards = $cards | append $h }}
+      {{- else if $h.description }}
+        {{- $notes = $notes | append $h }}
+      {{- end }}
+    {{- end }}
+    {{- $duration := partial "role-duration.html" . }}
+
+    <section class="role-panel{{ if not (or $cards $notes) }} is-brief{{ end }}" id="role-{{ $i }}" aria-label="{{ .title }} at {{ .company }}">
+      <div class="role-brief">
+        {{- with .summary }}
+        <p class="role-summary">{{ . }}</p>
+        {{- end }}
+        {{- if $duration }}
+        <dl class="role-tenure">
+          <dt>Time in role</dt>
+          <dd>{{ $duration }}</dd>
+          <dd class="meta">{{ .period }}</dd>
+        </dl>
+        {{- end }}
+      </div>
+      {{- if or $cards $notes }}
+      <div class="role-work">
+      <ul class="role-highlights">
+        {{- range $cards }}
+        <li class="feat">
+          {{- if or .stat .label }}
+          <p class="feat-figure">
+            {{- with .stat }}<span class="feat-stat">{{ . }}</span>{{ end }}
+            {{- with .label }}<span class="feat-label">{{ . }}</span>{{ end }}
+          </p>
+          {{- end }}
+          {{- $url := .url }}
+          {{- with .title }}
+          <h4>{{ with $url }}<a href="{{ . }}">{{ end }}{{ . }}{{ if $url }}</a>{{ end }}</h4>
+          {{- end }}
+          {{- with .description }}
+          <p class="feat-text">{{ . }}</p>
+          {{- end }}
+          {{- if and $url (not .title) }}
+          <a class="feat-more" href="{{ $url }}">See the project</a>
+          {{- end }}
+        </li>
+        {{- end }}
+        {{- with $notes }}
+        <li class="feat feat-notes">
+          {{- if $cards }}
+          <p class="feat-label">Also</p>
+          {{- end }}
+          <ul>
+            {{- range . }}
+            <li>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .description }}{{ if .url }}</a>{{ end }}</li>
+            {{- end }}
+          </ul>
+        </li>
+        {{- end }}
+      </ul>
+      </div>
+      {{- end }}
+    </section>
+    {{- end }}
+    {{- end }}
+  </div>
+
+  <div class="credentials">
+    {{- with hugo.Data.skills.groups }}
+    <div class="skills">
+      <h3 class="board-head">Skills</h3>
+      <ol class="skill-rows">
+        {{- range . }}
+        <li class="slot-{{ .slot | default "ember" }}">
+          <h4>{{ with .icon }}{{ partial "skill-icon.html" . }}{{ end }}{{ .name }}</h4>
+          {{- with .summary }}
+          <p>{{ . }}</p>
+          {{- end }}
+          <ul>
+            {{- range .items }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+    {{- end }}
+    {{- with hugo.Data.certifications.entries }}
+    <div class="certifications">
+      <h3 class="board-head">Certifications</h3>
+      <ul class="trail">
+        {{- range . }}
+        <li>
+          <h4>{{ .name }}</h4>
+          <p>{{ .issuer }}</p>
+          <p class="meta">{{ .date }}</p>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

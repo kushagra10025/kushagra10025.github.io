@@ -1,0 +1,22 @@
+{{- /* A stepped temple under the moon, with dunes in front. Takes dict "title", "layer". */ -}}
+{{- $seed := hash.FNV32a (printf "%s|ziggurat" .title) -}}
+{{- if eq .layer "back" -}}
+{{- partial "posters/moon.html" .title }}
+{{- $tiers := add 5 (mod $seed 4) -}}
+{{- $width := add 700 (mod (div $seed 3) 80) -}}
+{{- $inset := div (sub $width 130) (mul $tiers 2) -}}
+{{- $rise := div 440 $tiers -}}
+{{- $path := "" -}}
+{{- $doors := "" -}}
+{{- range $i := seq 0 (sub $tiers 1) -}}
+  {{- $half := sub (div $width 2) (mul $i $inset) -}}
+  {{- $top := sub 650 (mul (add $i 1) $rise) -}}
+  {{- $path = printf "%sM%d 800V%dH%dV800Z" $path (sub 400 $half) $top (add 400 $half) -}}
+  {{- $doors = printf "%sM%d %dh14v%dh-14zM%d %dh14v%dh-14z" $doors (sub 400 (sub $half 34)) (add $top 16) (sub $rise 26) (add 400 (sub $half 48)) (add $top 16) (sub $rise 26) -}}
+{{- end }}
+<path class="art-far" d="{{ $path }}"/>
+<path class="art-window" d="{{ $doors }}"/>
+{{- else }}
+{{- $crest := add 590 (mod (div $seed 7) 30) }}
+<path class="art-near" d="M0 800V{{ add $crest 30 }}Q200 {{ sub $crest 40 }} 400 {{ add $crest 30 }}T800 {{ add $crest 30 }}V800Z"/>
+{{- end -}}

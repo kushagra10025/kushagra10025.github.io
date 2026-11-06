@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    {{- partial "head.html" . }}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="loader" aria-hidden="true">
+      <span class="loader-gate"></span>
+      <span class="loader-gate"></span>
+      <svg class="loader-mark" viewBox="0 0 32 32">
+        <path class="loader-socket" d="M9 1h14l8 8v14l-8 8H9l-8-8V9z"/>
+        <path class="loader-soul" d="M9 1h14l8 8v14l-8 8H9l-8-8V9z"/>
+        {{- partial "loader-glyph.html" . }}
+      </svg>
+    </div>
+    {{- partial "header.html" . }}
+    <main id="main">
+      {{- block "main" . }}{{ end }}
+    </main>
+    {{- partial "footer.html" . }}
+    {{- partial "tabbar.html" . }}
+    {{- partial "search.html" . }}
+    {{- partial "shortcuts.html" . }}
+    {{- partial "achievements.html" . }}
+  </body>
+</html>

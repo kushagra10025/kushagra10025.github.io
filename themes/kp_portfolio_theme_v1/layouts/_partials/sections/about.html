@@ -1,0 +1,31 @@
+{{- with site.GetPage "/about" }}
+<section id="about" class="section band">
+  <header class="section-head">
+    <h2>{{ .Title }}</h2>
+  </header>
+  <div class="about-text">{{ .Content }}</div>
+  {{- with hugo.Data.education.entries }}
+  <div class="academic">
+    <h3 class="board-head">Academic Background</h3>
+    <ul class="academic-cards">
+      {{- range . }}
+      <li>
+        {{- with .image }}
+        {{- with resources.Get . }}
+        <img src="{{ .RelPermalink }}" alt="" width="960" height="600" loading="lazy">
+        {{- else }}
+        {{- errorf "data/education.yaml: image %q not found in assets/" . }}
+        {{- end }}
+        {{- end }}
+        <div>
+          <p class="meta">{{ .date }} · {{ .grade }}</p>
+          <h4>{{ .course }}</h4>
+          <p>{{ .institution }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</section>
+{{- end }}

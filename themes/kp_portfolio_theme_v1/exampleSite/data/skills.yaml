@@ -1,0 +1,10 @@
+# slot colours the group: ember, moss or violet. icon is engine, code, layers, brush, branch or grid.
+groups:
+  - name: Game Engines
+    slot: moss
+    icon: engine
+    items: [Unreal Engine, Unity, Godot]
+  - name: Programming Languages
+    slot: ember
+    icon: code
+    items: [C++, C#, Python]

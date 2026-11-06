@@ -1,0 +1,9 @@
+{{- /* The menu entries that lead somewhere. An entry whose section renders nothing, because its page or data is gone, drops out of the navigation. */ -}}
+{{- $entries := slice -}}
+{{- range site.Menus.main -}}
+  {{- $section := printf "sections/%s.html" .Identifier -}}
+  {{- if or (not (templates.Exists (printf "_partials/%s" $section))) (strings.TrimSpace (partial $section site.Home)) -}}
+    {{- $entries = $entries | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $entries -}}

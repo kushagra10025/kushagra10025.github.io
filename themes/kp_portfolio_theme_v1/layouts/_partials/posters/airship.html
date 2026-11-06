@@ -1,0 +1,27 @@
+{{- /* An airship riding over a bank of cloud. Takes dict "title", "layer". */ -}}
+{{- $seed := hash.FNV32a (printf "%s|airship" .title) -}}
+{{- if eq .layer "back" -}}
+{{- $x := add 300 (mod $seed 200) -}}
+{{- $y := add 232 (mod (div $seed 3) 16) -}}
+{{- $back := cond (eq (mod (div $seed 5) 2) 0) 1 -1 -}}
+<g class="art-moon" transform="translate({{ $x }} {{ $y }}) scale({{ $back }} 0.8)">
+  <path class="art-far" d="M-190 -60L-262 -106V-30L-214 -8L-262 16V88L-190 44Z"/>
+  <path class="art-far" d="M-46 60H46L34 100H-34Z"/>
+  <ellipse rx="214" ry="70"/>
+  <path class="art-line art-rib" d="M-150 -49Q-178 0 -150 49M-75 -64Q-96 0 -75 64M0 -70V70M75 -64Q96 0 75 64M150 -49Q178 0 150 49M-214 0H214"/>
+</g>
+{{- range $i := seq 0 13 -}}
+  {{- $star := hash.FNV32a (printf "%s|sky|%d" $.title $i) }}
+<circle class="art-window" cx="{{ mod $star 800 }}" cy="{{ add 110 (mod (div $star 9) 440) }}" r="{{ add 2 (mod (div $star 5) 3) }}"/>
+{{- end -}}
+{{- else -}}
+{{- $clouds := "" -}}
+{{- range $i := seq 0 8 -}}
+  {{- $puff := hash.FNV32a (printf "%s|cloud|%d" $.title $i) -}}
+  {{- $r := add 50 (mod $puff 44) -}}
+  {{- $x := mul $i 100 -}}
+  {{- $y := add 640 (mod (div $puff 7) 44) -}}
+  {{- $clouds = printf "%sM%d %da%d %d 0 1 1 %d 0V800H%dZ" $clouds (sub $x $r) $y $r $r (mul $r 2) (sub $x $r) -}}
+{{- end }}
+<path class="art-near" d="{{ $clouds }}"/>
+{{- end -}}

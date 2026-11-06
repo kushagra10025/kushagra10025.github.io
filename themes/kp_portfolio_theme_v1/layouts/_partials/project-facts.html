@@ -1,0 +1,28 @@
+{{- /* The rail's plate on a project page. Renders nothing without any of these. The first link is the primary action. */ -}}
+{{- if or .Params.role .Params.year .Params.status .Params.tools .Params.links }}
+<div class="facts">
+  {{- if or .Params.role .Params.year .Params.status .Params.tools }}
+  <dl>
+    {{- with .Params.role }}
+    <div><dt>Role</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+    {{- with .Params.year }}
+    <div><dt>Year</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+    {{- with .Params.status }}
+    <div><dt>Status</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+    {{- with .Params.tools }}
+    <div><dt>Tools</dt><dd>{{ delimit . ", " }}</dd></div>
+    {{- end }}
+  </dl>
+  {{- end }}
+  {{- with .Params.links }}
+  <ul class="link-row">
+    {{- range $i, $link := . }}
+    <li><a class="button{{ if $i }} button-quiet{{ end }}" href="{{ $link.url }}" target="_blank" rel="noopener">{{ $link.label }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</div>
+{{- end }}

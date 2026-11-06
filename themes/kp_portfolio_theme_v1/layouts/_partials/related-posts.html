@@ -1,0 +1,13 @@
+{{- /* Project -> posts. Finds blog posts whose related_projects param names this project. Renders nothing if there are none. */ -}}
+{{- $slug := .File.ContentBaseName -}}
+{{- $posts := where (where site.RegularPages "Section" "blog") "Params.related_projects" "intersect" (slice $slug) -}}
+{{- with $posts }}
+<section class="linked" aria-labelledby="writeups">
+  <h2 id="writeups" class="subhead">Technical write-ups</h2>
+  <ul class="post-list">
+    {{- range .ByDate.Reverse }}
+    {{- partial "post-row.html" . }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

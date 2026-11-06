@@ -1,0 +1,16 @@
+{{- /* The end of a post or project. Takes dict "page" and "label". Next follows the list order and wraps to the first;
+       Pages.Prev is the later entry in a list. The contact link needs a contact entry in the menu. */ -}}
+{{- $page := .page }}
+{{- $pages := $page.CurrentSection.RegularPages }}
+{{- $next := or ($pages.Prev $page) (index $pages 0) }}
+{{- $contact := where site.Menus.main "Identifier" "contact" }}
+{{- if or (ne $next $page) $contact }}
+<nav class="read-on band" aria-label="Keep going">
+  {{- if ne $next $page }}
+  <a class="read-on-next" href="{{ $next.RelPermalink }}">{{ .label }}: {{ $next.Title }}</a>
+  {{- end }}
+  {{- range first 1 $contact }}
+  <a class="button" href="{{ .URL | relURL }}">Get in touch</a>
+  {{- end }}
+</nav>
+{{- end }}

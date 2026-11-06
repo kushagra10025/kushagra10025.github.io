@@ -1,0 +1,8 @@
+{{- /* Where a menu entry goes. Takes dict "entry" and "page". Away from the home page, an entry with its own list page goes there. */ -}}
+{{- $url := .entry.URL | relURL -}}
+{{- if not .page.IsHome -}}
+  {{- with site.GetPage (printf "/%s" .entry.Identifier) -}}
+    {{- if eq .Kind "section" -}}{{- $url = .RelPermalink -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

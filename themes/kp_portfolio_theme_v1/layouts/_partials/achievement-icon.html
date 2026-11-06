@@ -1,0 +1,8 @@
+{{- /* An icon for an achievement. Takes the name in its icon field; anything else gets the diamond. */ -}}
+{{- $paths := dict
+  "mesh" `<path d="M3 19 7 5l10 2 4 12zM7 5l5 14M17 7l-5 12"/>`
+  "bug" `<path d="M8 9h8v6a4 4 0 0 1-8 0zM9 9V7a3 3 0 0 1 6 0v2M12 9v10M8 12H4M20 12h-4M8 16l-3 3M16 16l3 3M8 9 5 6M16 9l3-3"/>`
+  "trophy" `<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v5M8 20h8"/>`
+  "egg" `<path d="M12 3c4 0 7 6.500 7 11a7 7 0 0 1-14 0c0-4.500 3-11 7-11zM5.500 12l3.250 2.500L12 12l3.250 2.500L18.500 12"/>`
+  "gimbal" `<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.500"/><ellipse cx="12" cy="12" rx="3.500" ry="9"/>` -}}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.750" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">{{ index $paths . | default `<path d="M12 4l8 8-8 8-8-8z"/>` | safeHTML }}</svg>

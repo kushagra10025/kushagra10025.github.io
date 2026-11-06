@@ -1,0 +1,9 @@
+{{- /* Renders only with toc: true in the front matter and at least one h2 or h3 to list. */ -}}
+{{- if .Params.toc }}
+  {{- with .TableOfContents }}
+<aside class="toc" aria-label="On this page">
+  <span class="subhead">On this page</span>
+  {{ . }}
+</aside>
+  {{- end }}
+{{- end }}

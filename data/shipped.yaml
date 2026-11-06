@@ -1,0 +1,28 @@
+# The strip under the hero shows titles with featured: true. See all lists the rest.
+# Display order is file order. Delete this file to hide the strip.
+# profile is optional: a link to your full credits.
+profile:
+  label: All credits on MobyGames
+  url: https://www.mobygames.com/person/1995849/kushagra-p/
+titles:
+  - title: Skull and Bones
+    featured: true
+    studio: Ubisoft
+    year: 2024
+    platforms: [PC, PS5, XBOX]
+    links:
+      - label: Steam
+        url: https://store.steampowered.com/app/2853730/Skull_and_Bones/
+      - label: Website
+        url: https://www.ubisoft.com/en-us/game/skull-and-bones
+      - label: Moby Games
+        url: https://www.mobygames.com/game/217673/skull-and-bones/credits/xbox-series/
+  - title: Upcoming Work...
+    featured: true
+  #- title: Some Game
+  #  studio: Studio Name
+  #  year: 2026
+  #  platforms: [PC]
+  #  links:
+  #    - label: Steam
+  #      url: https://store.steampowered.com/

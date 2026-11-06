@@ -1,0 +1,37 @@
+{{- /* One mirrored row of setback towers for cover-art.html. Takes dict "title", "layer", "base", "fall", "spread". */ -}}
+{{- $title := .title -}}
+{{- $layer := .layer -}}
+{{- $base := .base -}}
+{{- $fall := .fall -}}
+{{- $spread := .spread -}}
+{{- $towers := "" -}}
+{{- $windows := "" -}}
+{{- range $i := seq 0 3 -}}
+  {{- $seed := hash.FNV32a (printf "%s|%s|%d" $title $layer $i) -}}
+  {{- $w := add 76 (mod $seed 52) -}}
+  {{- $h := add (sub $base (mul $i $fall)) (mod (div $seed 7) 100) -}}
+  {{- $x := sub 400 (mul $i $spread) -}}
+  {{- $y1 := sub 800 (div (mul $h 5) 10) -}}
+  {{- $y2 := sub 800 (div (mul $h 8) 10) -}}
+  {{- $y3 := sub 800 $h -}}
+  {{- $w2 := div (mul $w 7) 20 -}}
+  {{- $w3 := div (mul $w 4) 20 -}}
+  {{- $half := div $w 2 -}}
+  {{- $spire := cond (and (eq $layer "far") (eq (mod $seed 2) 0)) (add 30 (mod (div $seed 11) 70)) 0 -}}
+  {{- $towers = printf "%sM%d 800V%dH%dV%dH%dV%dL%d %dL%d %dV%dH%dV%dH%dV800Z" $towers (sub $x $half) $y1 (sub $x $w2) $y2 (sub $x $w3) $y3 $x (sub $y3 $spire) (add $x $w3) $y3 $y2 (add $x $w2) $y1 (add $x $half) -}}
+  {{- if eq $layer "far" -}}
+    {{- range $row := seq 0 7 -}}
+      {{- range $col := seq 0 3 -}}
+        {{- if eq (mod (hash.FNV32a (printf "%s|%d|%d|%d" $title $i $row $col)) 4) 0 -}}
+          {{- $windows = printf "%sM%d %dh7v12h-7z" $windows (add (sub $x (sub $w2 8)) (div (mul $col (mul $w2 2)) 4)) (add $y2 (add 12 (mul $row 30))) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<path class="art-{{ $layer }}" d="{{ $towers }}"/>
+<path class="art-{{ $layer }}" d="{{ $towers }}" transform="matrix(-1 0 0 1 800 0)"/>
+{{- with $windows }}
+<path class="art-window" d="{{ . }}"/>
+<path class="art-window" d="{{ . }}" transform="matrix(-1 0 0 1 800 0)"/>
+{{- end }}

@@ -1,0 +1,39 @@
+{{- with site.GetPage "/contact" }}
+{{- $form := site.Params.contact_form }}
+{{- $subject := printf "%s message" site.Params.brand }}
+<section id="contact" class="section contact">
+  <div class="contact-side">
+    <h2>{{ .Title }}</h2>
+    <div class="contact-note">{{ .Content }}</div>
+    <ul class="contact-list">
+      {{- with site.Params.email }}
+      <li><a href="mailto:{{ . }}">Email</a></li>
+      {{- end }}
+      {{- with site.Params.resume }}
+      <li><a href="{{ . }}" target="_blank" rel="noopener">Resume</a></li>
+      {{- end }}
+      {{- range site.Params.social }}
+      <li><a href="{{ .url }}" target="_blank" rel="me noopener">{{ .name }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- /* contact.js sends this in place. Until a provider is set in hugo.toml, it hands off to the visitor's email app. */}}
+  {{- with or $form.action (and site.Params.email (printf "mailto:%s" site.Params.email)) }}
+  <form class="contact-form" action="{{ . | safeURL }}" method="post" data-endpoint="{{ $form.action }}" data-email="{{ site.Params.email }}" data-subject="{{ $subject }}">
+    {{- with $form.access_key }}
+    <input type="hidden" name="access_key" value="{{ . }}">
+    <input type="hidden" name="subject" value="{{ $subject }}">
+    {{- end }}
+    <label class="contact-trap" aria-hidden="true">Leave this empty <input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <label>Name <input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+    <label>Email <input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+    <label>Message <textarea name="message" rows="4" required maxlength="5000"></textarea></label>
+    {{- with $form.captcha_sitekey }}
+    <div class="contact-captcha" data-sitekey="{{ . }}" hidden></div>
+    {{- end }}
+    <button class="button" type="submit">Send message</button>
+    <p class="contact-status" role="status"></p>
+  </form>
+  {{- end }}
+</section>
+{{- end }}

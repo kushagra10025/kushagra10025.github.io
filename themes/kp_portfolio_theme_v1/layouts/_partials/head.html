@@ -1,0 +1,46 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ if .IsHome }}{{ site.Title }}{{ with index hugo.Data.experience.roles 0 }} · {{ .title }}{{ end }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ or .Description .Summary site.Params.description | plainify }}">
+<meta name="author" content="{{ site.Title }}">
+<meta name="color-scheme" content="dark light">
+{{- /* Inline so the saved theme applies before first paint. Night is the default. */}}
+<script>
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
+    const game = localStorage.getItem('game');
+    if (game) document.documentElement.dataset.game = game;
+    if (!sessionStorage.getItem('entered') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      sessionStorage.setItem('entered', '1');
+      document.documentElement.classList.add('is-loading');
+    }
+  } catch {
+    document.documentElement.dataset.theme = 'dark';
+  }
+</script>
+<link rel="preload" href="{{ "fonts/league-gothic.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- with (site.GetPage "/blog").OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} blog" href="{{ .Permalink }}">
+{{- end }}
+{{- $palettes := resources.Get "css/game-palettes.css" | resources.ExecuteAsTemplate "css/game-palettes.css" . }}
+{{- $css := slice (resources.Get "css/main.css") $palettes | resources.Concat "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $site := resources.Get "js/site.js" | minify | fingerprint }}
+<script type="module" src="{{ $site.RelPermalink }}" integrity="{{ $site.Data.Integrity }}"></script>
+{{- with hugo.Data.achievements }}
+{{- $js := resources.Get "js/achievements.js" | minify | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}
+{{- if and (eq .Kind "section") (eq .Section "projects") }}
+{{- $js := resources.Get "js/filter.js" | minify | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}
+{{- if .IsHome }}
+{{- range slice "js/nav.js" "js/games.js" "js/souls.js" "js/contact.js" "js/credits.js" "js/testimonials.js" }}
+{{- $js := resources.Get . | minify | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}
+{{- end }}
+{{- partial "opengraph.html" . }}

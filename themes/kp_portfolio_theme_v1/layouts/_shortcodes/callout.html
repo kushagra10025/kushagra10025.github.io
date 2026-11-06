@@ -1,0 +1,9 @@
+{{- /* Takes type (note, tip or warning) and an optional title. The body is Markdown. */ -}}
+{{- $type := .Get "type" | default "note" -}}
+{{- if not (in (slice "note" "tip" "warning") $type) -}}
+  {{- errorf "%s: callout type %q must be note, tip or warning" .Position $type -}}
+{{- end -}}
+<aside class="callout callout-{{ $type }}">
+  <p class="callout-title">{{ .Get "title" | default (title $type) }}</p>
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</aside>

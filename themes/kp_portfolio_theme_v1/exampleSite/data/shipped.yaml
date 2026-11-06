@@ -1,0 +1,19 @@
+# The strip under the hero shows titles with featured: true. See all lists the rest.
+# Display order is file order. Delete this file to hide the strip.
+# profile is optional: a link to your full credits.
+profile:
+  label: All credits on MobyGames
+  url: https://www.mobygames.com/
+titles:
+  - title: A Shipped Game
+    featured: true
+    studio: Your Studio
+    year: 2024
+    platforms: [PC, Switch]
+    links:
+      - label: Steam
+        url: https://store.steampowered.com/
+  - title: An Earlier Game
+    studio: Your Studio
+    year: 2021
+    platforms: [PC]

@@ -1,0 +1,15 @@
+<article class="card"{{ with .Params.engines }} data-engine="{{ delimit (apply . "urlize" ".") " " }}"{{ end }}{{ with .Params.disciplines }} data-discipline="{{ delimit (apply . "urlize" ".") " " }}"{{ end }}>
+  {{- partial "cover-art.html" . }}
+  <div class="card-text">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{- $meta := slice }}
+    {{- range slice .Params.role .Params.year .Params.status }}
+    {{- with . }}{{ $meta = $meta | append (string .) }}{{ end }}
+    {{- end }}
+    {{- with $meta }}
+    <p class="meta">{{ delimit . " · " }}</p>
+    {{- end }}
+    <p>{{ .Summary | plainify }}</p>
+    {{- partial "tools.html" . }}
+  </div>
+</article>

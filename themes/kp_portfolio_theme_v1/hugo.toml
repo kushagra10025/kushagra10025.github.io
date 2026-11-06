@@ -1,0 +1,63 @@
+# The parts of the config this theme can't work without. A site inherits these, so its own
+# hugo.toml only needs baseURL, title and [params].
+enableRobotsTXT = true
+summaryLength = 30
+
+# Tags only. Term pages are generated at /tags/<name>/.
+[taxonomies]
+  tag = "tags"
+
+# RSS is enabled per-section (see content/blog/_index.md) so only the blog gets a feed.
+[outputs]
+  home = ["html", "searchindex"]
+  section = ["html"]
+  taxonomy = ["html"]
+  term = ["html"]
+
+# Everything the site search looks through, built to /search.json.
+[outputFormats.searchindex]
+  mediaType = "application/json"
+  baseName = "search"
+  isPlainText = true
+  notAlternative = true
+
+[markup.highlight]
+  noClasses = false
+
+# The nav links to sections of the home page, which renders them in this order. The identifier
+# names the section and highlights the entry on pages inside it (e.g. /projects/foo/).
+[[menus.main]]
+  name = "Home"
+  identifier = "home"
+  url = "/#top"
+  weight = 5
+[[menus.main]]
+  name = "Experience"
+  identifier = "experience"
+  url = "/#experience"
+  weight = 10
+[[menus.main]]
+  name = "Projects"
+  identifier = "projects"
+  url = "/#projects"
+  weight = 20
+[[menus.main]]
+  name = "Blog"
+  identifier = "blog"
+  url = "/#blog"
+  weight = 30
+[[menus.main]]
+  name = "About"
+  identifier = "about"
+  url = "/#about"
+  weight = 40
+[[menus.main]]
+  name = "Games"
+  identifier = "games"
+  url = "/#games"
+  weight = 50
+[[menus.main]]
+  name = "Contact"
+  identifier = "contact"
+  url = "/#contact"
+  weight = 60

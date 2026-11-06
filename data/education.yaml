@@ -1,0 +1,17 @@
+# image is optional: a wide picture or SVG in assets/, such as images/academic/school.svg.
+entries:
+  - course: B.Tech CSE (Gaming Tech)
+    institution: VIT Bhopal University, MP, IND
+    grade: 9.34 CGPA
+    date: Jul 2019 - May 2023
+    image: images/academic/university.svg
+  - course: Senior Secondary (Science)
+    institution: Oakridge Internationl School (Newton Campus), TS, IND
+    grade: 92.2%
+    date: Jun 2017 - May 2019
+    image: images/academic/hall.svg
+  - course: Secondary
+    institution: M.C. Kejriwal Vidyapeeth, WB, IND
+    grade: 93.5%
+    date: Jun 2015 - May 2017
+    image: images/academic/school.svg

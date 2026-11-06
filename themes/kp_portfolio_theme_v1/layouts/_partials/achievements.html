@@ -1,0 +1,32 @@
+{{- /* achievements.js fills these in. A popover sits above any open dialog. */}}
+{{- with hugo.Data.achievements.achievements }}
+{{- $pieces := slice }}
+{{- range (site.GetPage "/projects").RegularPages }}
+{{- $pieces = $pieces | append .RelPermalink }}
+{{- end }}
+<div class="achievement" popover="manual" data-achievements="{{ . | jsonify }}" data-pieces="{{ $pieces | jsonify }}"{{ if and $.IsPage (eq $.Section "projects") }} data-piece="{{ $.RelPermalink }}"{{ end }}>
+  <span class="achievement-icon"></span>
+  <p class="achievement-label">Achievement Unlocked:</p>
+  <p class="achievement-title"></p>
+</div>
+<p class="achievement-status visually-hidden" role="status"></p>
+<dialog class="trophies" aria-labelledby="trophies-title">
+  <header>
+    <h2 id="trophies-title">Achievements</h2>
+    <span class="trophies-count"></span>
+  </header>
+  <ul>
+    {{- range . }}
+    <li data-title="{{ .title }}"{{ with .only }} data-device="{{ . }}"{{ end }}>
+      <span class="trophy-icon">{{ partial "achievement-icon.html" (.icon | default "") }}</span>
+      <span class="trophy-title">{{ .title }}</span>
+      <span class="visually-hidden"></span>
+      {{- with .hint }}
+      <span class="trophy-hint">{{ . }}</span>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+  <form method="dialog"><button class="trophies-close">Close</button></form>
+</dialog>
+{{- end }}

@@ -1,0 +1,40 @@
+# Hidden achievements. Each one slides in once per browser, the first time any of its triggers
+# happens. Delete this file to turn them all off.
+#
+# when takes one trigger or a list:
+#   overscroll        keeps scrolling or swiping at the very bottom of a page
+#   zoom-out          browser zoom drops below where it was when the page loaded
+#   devtools          DevTools open: docked ones squeeze the viewport, or a shortcut is pressed
+#   rotate            turns a phone or tablet on its side
+#   all-projects      has opened every project's page
+#   click:<selector>  clicks anything matching a CSS selector
+#   event:<name>      any script runs document.dispatchEvent(new Event('<name>'))
+#
+# hint is optional, and shows under the title in the list behind the footer's copyright line.
+# icon names one in layouts/_partials/achievement-icon.html. Anything else gets a diamond.
+# only: desktop or only: mobile keeps it, and its place in the count, to those devices.
+# particles: true fills the screen with embers and gilds the plate.
+achievements:
+  - title: NavMesh Boundary Breached.
+    when: [overscroll, zoom-out]
+    hint: Walk off the edge of the map.
+    icon: mesh
+  - title: Debugger Attached.
+    when: devtools
+    hint: Look under the hood.
+    icon: bug
+    only: desktop
+  - title: Gimbal Lock.
+    when: rotate
+    hint: Turn the world on its side.
+    icon: gimbal
+    only: mobile
+  - title: Platinum Trophy.
+    when: all-projects
+    hint: Leave no project unopened.
+    icon: trophy
+    particles: true
+  - title: Found the Easter Egg.
+    when: event:achievements-open
+    hint: Read the small print.
+    icon: egg

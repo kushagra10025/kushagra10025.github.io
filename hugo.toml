@@ -1,0 +1,26 @@
+baseURL = "https://kushagra10025.github.io/"
+locale = "en-us"
+title = "Kushagra"
+theme = "kp_portfolio_theme_v1"
+# Required: takes the search, tag and code highlighting settings from the theme's hugo.toml.
+_merge = "deep"
+
+[params]
+  brand = "Portfolio"
+  description = "Technical Designer crafting Gameplay Systems, Workflow Automations, and Developer Pipelines that power modern games."
+  availability = "Open to opportunities · Remote / Hybrid"
+  email = "kushagra.mckv@gmail.com"
+  resume = "https://drive.google.com/file/d/1EZvmrySDeMmV8r0K5eruLxLgnwS-W_6h/view"
+
+  [params.contact_form]
+    action = "https://api.web3forms.com/submit"
+    access_key = "f7257a8e-9602-4140-bb5f-78dc9c33a765"
+    captcha_sitekey = "50b2fe65-b00b-4b9e-ad62-3ba471098be2"
+
+  # Rendered in the footer and the Contact section.
+  [[params.social]]
+    name = "GitHub"
+    url = "https://github.com/kushagra10025"
+  [[params.social]]
+    name = "LinkedIn"
+    url = "https://linkedin.com/in/kushagra10025"

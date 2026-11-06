@@ -1,0 +1,9 @@
+{{- /* An icon for a skill group. Takes the name set as icon in data/skills.yaml. */ -}}
+{{- $paths := dict
+  "engine" `<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>`
+  "code" `<path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.500 5l-3 14"/>`
+  "layers" `<path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/>`
+  "brush" `<path d="m4 20 4-1L19 8l-3-3L5 16zM14 7l3 3"/>`
+  "branch" `<path d="M7 7v10M17 8v2a4 4 0 0 1-4 4H7"/><circle cx="7" cy="5" r="2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="6" r="2"/>`
+  "grid" `<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>` -}}
+<svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.750" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">{{ index $paths . | safeHTML }}</svg>

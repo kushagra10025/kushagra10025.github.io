@@ -1,0 +1,17 @@
+# The carousel after Projects, in display order. Delete this file to hide it.
+# Use real quotes, with each person's permission.
+entries:
+  - quote: What it was like to work with you, in one or two sentences.
+    name: Their Name
+    role: Their Role              # optional
+    company: Their Studio         # optional
+    url: https://example.com      # optional, links their name
+    # image: images/people/their-name.jpg   # optional, in assets/; a placeholder shows without one
+  - quote: A second quote. Two or more that don't fit on screen bring the arrows.
+    name: Another Name
+    role: Their Role
+  - quote: Keep each one under about 40 words, so the row stays short.
+    name: A Third Name
+    role: Their Role
+  - quote: A fourth quote, so the desktop row has somewhere to scroll.
+    name: A Fourth Name

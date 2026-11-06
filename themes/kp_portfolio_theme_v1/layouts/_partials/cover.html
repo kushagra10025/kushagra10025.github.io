@@ -1,0 +1,28 @@
+{{- /* Takes dict "page" and "alt". Animated covers load as a still; site.js plays them on request. */ -}}
+{{- $page := .page }}
+{{- $alt := .alt }}
+{{- with $page.Params.cover }}
+  {{- with resources.Get . }}
+    {{- $img := .Fit "1000x1000 webp q82" }}
+    {{- $animated := eq .MediaType.SubType "gif" }}
+    {{- $motion := $img }}
+    {{- if $animated }}
+      {{- with $page.Params.cover_still }}
+        {{- with resources.Get . }}{{ $img = .Fit "1000x1000 webp q82" }}{{ else }}{{ errorf "%s: cover_still %q not found in assets/" $page.File.Path . }}{{ end }}
+      {{- else }}
+        {{- errorf "%s: an animated cover needs cover_still, a frame that shows the finished image" $page.File.Path }}
+      {{- end }}
+    {{- end }}
+<div class="cover-frame" style="--art: url({{ $img.RelPermalink }})">
+  <img class="cover" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" loading="lazy"{{ if $animated }} data-motion="{{ $motion.RelPermalink }}"{{ end }}>
+  {{- if $animated }}
+  <button class="cover-toggle" type="button" aria-label="Play {{ $page.Title }} animation" aria-pressed="false" hidden>
+    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+  </button>
+  {{- end }}
+</div>
+  {{- else }}
+    {{- errorf "%s: cover %q not found in assets/" $page.File.Path . }}
+  {{- end }}
+{{- end }}

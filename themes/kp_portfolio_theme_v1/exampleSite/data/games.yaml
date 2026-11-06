@@ -1,0 +1,23 @@
+# Order here is display order. Double-clicking a record recolours the whole site around its hue.
+# hue (0-360) colours the disc and the site. cover is optional art of any shape in assets/; transparent PNGs work best.
+# For exact colours, add palette with any tokens from the top of main.css, as [day, night] or
+# one value for both.
+games:
+  - title: First Game
+    year: 2020
+    genre: Genre
+    blurb: Why this game stays installed.
+    hue: 12
+  - title: Second Game
+    year: 2018
+    genre: Genre
+    blurb: Why this game stays installed.
+    hue: 205
+  - title: Third Game
+    year: 2016
+    genre: Genre
+    blurb: Why this game stays installed.
+    hue: 150
+    palette:
+      ground: ["#efe9d6", "#0b1510"]
+      brass: ["#176640", "#2fb36f"]

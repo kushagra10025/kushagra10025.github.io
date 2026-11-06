@@ -1,0 +1,6 @@
+# image is optional: a wide picture or SVG in assets/, such as images/academic/school.svg.
+entries:
+  - course: Your Degree
+    institution: Your University
+    grade: First Class
+    date: May 2023

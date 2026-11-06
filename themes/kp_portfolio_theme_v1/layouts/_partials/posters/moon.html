@@ -1,0 +1,5 @@
+{{- /* The moon shared by the night scenes. Takes the title. */ -}}
+{{- $x := add 180 (mod (hash.FNV32a (printf "%s|mx" .)) 440) -}}
+{{- $y := add 262 (mod (hash.FNV32a (printf "%s|my" .)) 40) -}}
+{{- $r := add 46 (mod (hash.FNV32a (printf "%s|mr" .)) 22) -}}
+<circle class="art-moon" cx="{{ $x }}" cy="{{ $y }}" r="{{ $r }}"/>

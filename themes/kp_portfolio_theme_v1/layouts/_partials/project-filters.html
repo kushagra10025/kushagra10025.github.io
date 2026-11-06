@@ -1,0 +1,31 @@
+{{- /* A group appears once two values exist to choose between. filter.js reveals the form, so without JavaScript every project simply shows. */ -}}
+{{- $pages := .Pages }}
+{{- $groups := slice }}
+{{- range slice (dict "name" "engine" "label" "Engine" "param" "engines") (dict "name" "discipline" "label" "Discipline" "param" "disciplines") }}
+{{- $group := . }}
+{{- $values := slice }}
+{{- range $pages }}
+{{- range index .Params $group.param }}{{ $values = $values | append . }}{{ end }}
+{{- end }}
+{{- if gt (len (uniq $values)) 1 }}
+{{- $groups = $groups | append (merge $group (dict "values" (sort (uniq $values)))) }}
+{{- end }}
+{{- end }}
+{{- with $groups }}
+<form class="filters" data-filters autocomplete="off" hidden>
+  {{- range . }}
+  {{- $name := .name }}
+  <div class="filter-group" role="radiogroup" aria-labelledby="filter-{{ $name }}">
+    <span class="filter-label" id="filter-{{ $name }}">{{ .label }}</span>
+    <label class="filter"><input class="visually-hidden" type="radio" name="{{ $name }}" value="" checked><span>All</span></label>
+    {{- range .values }}
+    <label class="filter"><input class="visually-hidden" type="radio" name="{{ $name }}" value="{{ . | urlize }}"><span>{{ . }}</span></label>
+    {{- end }}
+  </div>
+  {{- end }}
+  <div class="filter-result">
+    <p class="meta" role="status" data-filter-status></p>
+    <button class="filter-clear" type="button" data-filter-clear hidden>Clear filters</button>
+  </div>
+</form>
+{{- end }}

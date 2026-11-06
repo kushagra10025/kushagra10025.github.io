@@ -1,0 +1,22 @@
+{{- /* The legend for the keys in site.js and nav.js. */ -}}
+<dialog class="shortcuts" aria-label="Keyboard shortcuts" data-resume="{{ site.Params.resume }}">
+  <h2>Shortcuts</h2>
+  <dl>
+    <div><dt><kbd>/</kbd> <kbd>Ctrl K</kbd></dt><dd>Search</dd></div>
+    <div><dt><kbd>?</kbd></dt><dd>This legend</dd></div>
+    {{- range $i, $item := partialCached "nav-menu.html" . }}
+    <div><dt><kbd>{{ add $i 1 }}</kbd></dt><dd>{{ .Name }}</dd></div>
+    {{- end }}
+    {{- if .IsHome }}
+    <div><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next or previous section</dd></div>
+    {{- end }}
+    <div><dt><kbd>0</kbd></dt><dd>Back to the top</dd></div>
+    <div><dt><kbd>T</kbd></dt><dd>Switch theme</dd></div>
+    <div data-colours hidden><dt><kbd>G</kbd></dt><dd><button type="button">Original colours</button></dd></div>
+    {{- if site.Params.resume }}
+    <div><dt><kbd>R</kbd></dt><dd>Open resume</dd></div>
+    {{- end }}
+    <div><dt><kbd>Esc</kbd></dt><dd>Close</dd></div>
+  </dl>
+  <label class="shortcuts-keys">Single-key shortcuts <input type="checkbox" data-keys checked></label>
+</dialog>

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</header>
+<ul class="post-list page-list">
+  {{- range .Pages.ByDate.Reverse }}
+  {{- partial "post-row.html" . }}
+  {{- end }}
+</ul>
+{{ end }}

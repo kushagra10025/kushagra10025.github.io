@@ -1,0 +1,15 @@
+{{- with site.GetPage "/projects" }}
+<section id="projects" class="section band">
+  <header class="section-head">
+    <h2>{{ .Title }}</h2>
+    <a href="{{ .RelPermalink }}">See all {{ len .RegularPages }}</a>
+  </header>
+  {{- with where .RegularPages "Params.featured" true }}
+  <div class="roster">
+    {{- range first 4 . }}
+    {{- partial "project-card.html" . }}
+    {{- end }}
+  </div>
+  {{- end }}
+</section>
+{{- end }}

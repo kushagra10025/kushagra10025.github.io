@@ -1,0 +1,19 @@
+{{- /* Post -> projects. Renders nothing without a related_projects param; fails the build if a name matches no project. */ -}}
+{{- with .Params.related_projects }}
+<aside class="linked-note">
+  <span class="subhead">From the project</span>
+  {{- range . }}
+    {{- with site.GetPage (printf "/projects/%s" .) }}
+  <a href="{{ .RelPermalink }}">
+    {{- with resources.Get (or .Params.cover_still .Params.cover) }}
+    {{- $thumb := .Fill "160x160 webp q80" }}
+    <img src="{{ $thumb.RelPermalink }}" width="80" height="80" alt="" loading="lazy">
+    {{- end }}
+    {{ .Title }}
+  </a>
+    {{- else }}
+      {{- errorf "%s: related_projects names %q, but content/projects/%s.md does not exist" $.File.Path . . }}
+    {{- end }}
+  {{- end }}
+</aside>
+{{- end }}

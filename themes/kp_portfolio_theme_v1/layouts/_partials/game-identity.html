@@ -1,0 +1,2 @@
+{{- /* What a record and its colours must agree on. isset, not default: hue 0 is a real hue. */ -}}
+{{- return dict "slug" (.title | urlize) "hue" (cond (isset . "hue") .hue 200) -}}

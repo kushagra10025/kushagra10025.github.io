@@ -1,0 +1,24 @@
+{{ define "main" }}
+<article class="reading">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Summary | plainify }}</p>
+  </header>
+  <div class="reading-media">
+    {{- if .Params.cover }}
+    {{- partial "cover.html" (dict "page" . "alt" .Params.cover_alt) }}
+    {{- else }}
+    {{- partial "cover-art.html" . }}
+    {{- end }}
+  </div>
+  <div class="reading-rail">
+    {{- partial "project-facts.html" . }}
+    {{- partial "toc.html" . }}
+  </div>
+  <div class="reading-body">
+    <div class="prose">{{ .Content }}</div>
+    {{- partial "related-posts.html" . }}
+  </div>
+</article>
+{{- partial "read-on.html" (dict "page" . "label" "Next project") }}
+{{ end }}

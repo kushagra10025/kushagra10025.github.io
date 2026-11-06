@@ -1,0 +1,7 @@
+{{- /* Setback towers either side of the letters. Takes dict "title", "layer". */ -}}
+{{- if eq .layer "back" -}}
+{{- partial "posters/moon.html" .title }}
+{{- partial "cover-art-towers.html" (dict "title" .title "layer" "far" "base" 620 "fall" 95 "spread" 118) }}
+{{- else -}}
+{{- partial "cover-art-towers.html" (dict "title" .title "layer" "near" "base" 110 "fall" 8 "spread" 150) }}
+{{- end -}}

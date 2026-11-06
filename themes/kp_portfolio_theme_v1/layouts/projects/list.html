@@ -1,0 +1,30 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</header>
+{{- partial "project-filters.html" . }}
+<h2 class="visually-hidden">All projects</h2>
+<div class="roster roster-all">
+  {{- range .Pages }}
+  {{- partial "project-card.html" . }}
+  {{- end }}
+</div>
+
+{{- with hugo.Data.upcoming.projects }}
+<section class="section" aria-labelledby="upcoming">
+  <header class="section-head">
+    <h2 id="upcoming">Upcoming</h2>
+  </header>
+  <ul class="upcoming">
+    {{- range . }}
+    <li>
+      <p>{{ .name }}</p>
+      <span class="bar" style="--progress: {{ .progress }}%" aria-hidden="true"></span>
+      <span class="date">{{ .progress }}%</span>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{ end }}

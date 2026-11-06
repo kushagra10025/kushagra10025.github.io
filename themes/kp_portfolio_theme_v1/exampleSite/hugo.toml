@@ -1,0 +1,34 @@
+# Copy this file to the root of your site.
+baseURL = "https://example.com/"
+locale = "en-us"
+# Your name, used across the site. The hero shows its first word.
+title = "Alex Morgan"
+theme = "kp_portfolio_theme_v1"
+# Required: takes the search, tag and code highlighting settings from the theme's hugo.toml.
+_merge = "deep"
+
+[params]
+  # Also starts the contact form's email subject.
+  brand = "Portfolio"
+  # The hero intro, and the default search and sharing description.
+  description = "Game developer building worlds, systems and tools."
+  # A short line in the hero's plate. Delete it when you're not looking.
+  availability = "Open to tools roles · Remote"
+  # Delete a line to hide it everywhere.
+  email = "you@example.com"
+  resume = "https://example.com/resume.pdf"
+
+  # Contact form. Leave action empty and the form opens the visitor's email app instead.
+  # action is your provider's submit URL. access_key is only for providers that post one with
+  # the form, such as Web3Forms; it is visible in the page source, so use a public form key.
+  # captcha_sitekey is your public hCaptcha site key. Leave it empty for no captcha. Web3Forms'
+  # free plans take only their shared key, 50b2fe65-b00b-4b9e-ad62-3ba471098be2.
+  [params.contact_form]
+    action = ""
+    access_key = ""
+    captcha_sitekey = ""
+
+  # Rendered in the footer and the Contact section. Add as many as you like.
+  [[params.social]]
+    name = "GitHub"
+    url = "https://github.com/your-name"

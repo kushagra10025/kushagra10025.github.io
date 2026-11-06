@@ -1,0 +1,49 @@
+{{ define "main" }}
+<section id="top" class="hero">
+  <div class="hero-sky" aria-hidden="true"><span class="moon"></span><canvas class="souls"></canvas></div>
+  {{ (resources.Get "images/skyline-back.svg").Content | safeHTML }}
+  <p class="hero-tagline">{{ .Params.tagline }}</p>
+  {{ (resources.Get "images/skyline-front.svg").Content | safeHTML }}
+  <div class="hero-copy">
+    <div class="lede"><p>{{ site.Params.description }}</p></div>
+    <p class="actions">
+      {{- with site.Params.resume }}
+      <a class="button" href="{{ . }}" target="_blank" rel="noopener">Resume</a>
+      {{- end }}
+      {{- with site.GetPage "/projects" }}
+      <a class="button button-quiet" href="#projects">View projects</a>
+      {{- end }}
+      {{- with site.GetPage "/contact" }}
+      <a class="button button-quiet" href="#contact">Get in touch</a>
+      {{- end }}
+    </p>
+  </div>
+  <div class="hero-plate">
+  <h1>
+    <span class="hero-hello">{{ .Params.greeting }}</span>
+    <span class="hero-name">{{ index (split site.Title " ") 0 }}.</span>
+  </h1>
+  {{- with index hugo.Data.experience.roles 0 }}
+  <dl>
+    <div><dt>Role</dt><dd>{{ .title }}</dd></div>
+    <div><dt>Studio</dt><dd>{{ .company }}</dd></div>
+    <div><dt>Based in</dt><dd>{{ .location }}</dd></div>
+    <div><dt>Since</dt><dd>{{ index (split .period " – ") 0 }}</dd></div>
+  </dl>
+  {{- end }}
+  {{- with site.Params.availability }}
+  <p class="hero-availability">{{ . }}</p>
+  {{- end }}
+  </div>
+</section>
+{{- partial "shipped.html" . }}
+
+{{- /* The menu sets which sections appear and their order. Entries with no section are plain links. */ -}}
+{{- range site.Menus.main }}
+{{- $section := printf "sections/%s.html" .Identifier }}
+{{- if templates.Exists (printf "_partials/%s" $section) }}
+{{- partial $section $ }}
+{{- end }}
+{{- if eq .Identifier "projects" }}{{ partial "testimonials.html" $ }}{{ end }}
+{{- end }}
+{{ end }}

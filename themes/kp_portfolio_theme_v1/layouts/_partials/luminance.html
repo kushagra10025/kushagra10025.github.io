@@ -1,0 +1,12 @@
+{{- /* The WCAG relative luminance of a #rrggbb colour. */ -}}
+{{- $total := 0.0 -}}
+{{- range $i, $weight := slice 0.2126 0.7152 0.0722 -}}
+  {{- $channel := div (float (int (printf "0x%s" (substr $ (add 1 (mul $i 2)) 2)))) 255 -}}
+  {{- if le $channel 0.04045 -}}
+    {{- $channel = div $channel 12.92 -}}
+  {{- else -}}
+    {{- $channel = math.Pow (div (add $channel 0.055) 1.055) 2.4 -}}
+  {{- end -}}
+  {{- $total = add $total (mul $channel $weight) -}}
+{{- end -}}
+{{- return $total -}}

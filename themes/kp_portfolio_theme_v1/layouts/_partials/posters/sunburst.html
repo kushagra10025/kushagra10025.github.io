@@ -1,0 +1,20 @@
+{{- /* A sun throwing rays over stepped ground. Takes dict "title", "layer". */ -}}
+{{- $seed := hash.FNV32a (printf "%s|sunburst" .title) -}}
+{{- $cy := add 232 (mod (div $seed 5) 14) -}}
+{{- if eq .layer "back" -}}
+{{- $rays := add 12 (mul 2 (mod $seed 5)) -}}
+{{- $step := div 180.0 $rays -}}
+{{- $path := "" -}}
+{{- range $i := seq 0 (sub $rays 1) -}}
+  {{- $a := math.ToRadians (mul $step (mul (float $i) 2.0)) -}}
+  {{- $b := math.ToRadians (mul $step (add (mul (float $i) 2.0) 1.0)) -}}
+  {{- $path = printf "%sM400 %dL%.0f %.0fL%.0f %.0fZ" $path $cy (add 400 (mul 900 (math.Cos $a))) (add $cy (mul 900 (math.Sin $a))) (add 400 (mul 900 (math.Cos $b))) (add $cy (mul 900 (math.Sin $b))) -}}
+{{- end }}
+<path class="art-far" d="{{ $path }}"/>
+<g class="art-moon">
+  <circle class="art-line" cx="400" cy="{{ $cy }}" r="84"/>
+  <circle cx="400" cy="{{ $cy }}" r="{{ add 52 (mod (div $seed 3) 16) }}"/>
+</g>
+{{- else }}
+<path class="art-near" d="M0 800V640H150V600H270V565H530V600H650V640H800V800Z"/>
+{{- end -}}

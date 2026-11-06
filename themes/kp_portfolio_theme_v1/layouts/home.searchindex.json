@@ -1,0 +1,56 @@
+{{- /* One entry per result. `text` is searched and quoted in the snippet. */ -}}
+{{- $items := slice -}}
+{{- $home := "/" | relURL -}}
+
+{{- range where site.RegularPages "Section" "in" (slice "projects" "blog") -}}
+  {{- $where := cond (eq .Section "blog") "Blog" "Project" -}}
+  {{- $tags := delimit (or .Params.tags .Params.tools (slice)) " " -}}
+  {{- $items = $items | append (dict "title" .Title "where" $where "url" .RelPermalink "tags" $tags "text" (printf "%s %s" (.Params.summary | default "") .Plain | plainify | htmlUnescape)) -}}
+{{- end -}}
+
+{{- range $name := slice "experience" "about" "contact" "games" -}}
+  {{- with site.GetPage (printf "/%s" $name) -}}
+    {{- $items = $items | append (dict "title" .Title "where" "Home" "url" (printf "%s#%s" $home $name) "tags" "" "text" (.Plain | htmlUnescape)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range hugo.Data.experience.roles -}}
+  {{- $highlights := slice -}}
+  {{- range .highlights -}}
+    {{- if reflect.IsMap . -}}{{- $highlights = $highlights | append .text -}}{{- else -}}{{- $highlights = $highlights | append . -}}{{- end -}}
+  {{- end -}}
+  {{- $text := printf "%s %s %s" (.summary | default "") (delimit $highlights " ") (.location | default "") -}}
+  {{- $items = $items | append (dict "title" (printf "%s, %s" .title .company) "where" "Experience" "url" (printf "%s#experience" $home) "tags" .period "text" $text) -}}
+{{- end -}}
+
+{{- $featured := where (hugo.Data.shipped.titles | default slice) "featured" true -}}
+{{- range hugo.Data.shipped.titles -}}
+  {{- $text := printf "%s %s" (.studio | default "") (delimit (.platforms | default slice) ", ") -}}
+  {{- $items = $items | append (dict "title" .title "where" "Shipped" "url" (printf "%s#%s" $home (cond (or .featured (not $featured)) "shipped" "shipped-all")) "tags" (string (.year | default "")) "text" $text) -}}
+{{- end -}}
+
+{{- range hugo.Data.testimonials.entries -}}
+  {{- $items = $items | append (dict "title" .name "where" "Testimonial" "url" (printf "%s#testimonials" $home) "tags" (.company | default "") "text" .quote) -}}
+{{- end -}}
+
+{{- range hugo.Data.skills.groups -}}
+  {{- $items = $items | append (dict "title" .name "where" "Skills" "url" (printf "%s#experience" $home) "tags" "" "text" (delimit .items ", ")) -}}
+{{- end -}}
+
+{{- range hugo.Data.education.entries -}}
+  {{- $items = $items | append (dict "title" .course "where" "Education" "url" (printf "%s#about" $home) "tags" .date "text" (printf "%s · %s" .institution .grade)) -}}
+{{- end -}}
+
+{{- range hugo.Data.certifications.entries -}}
+  {{- $items = $items | append (dict "title" .name "where" "Certification" "url" (printf "%s#experience" $home) "tags" .date "text" .issuer) -}}
+{{- end -}}
+
+{{- range hugo.Data.upcoming.projects -}}
+  {{- $items = $items | append (dict "title" .name "where" "Upcoming" "url" ("/projects/#upcoming" | relURL) "tags" "" "text" (printf "In progress, %d%% complete" .progress)) -}}
+{{- end -}}
+
+{{- range hugo.Data.games.games -}}
+  {{- $items = $items | append (dict "title" .title "where" "Game" "url" (printf "%s#games" $home) "tags" (.genre | default "") "text" .blurb) -}}
+{{- end -}}
+
+{{- $items | jsonify -}}

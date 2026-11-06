@@ -1,0 +1,24 @@
+<li>
+  <h3>{{ .title }}</h3>
+  {{- $meta := slice }}
+  {{- range slice .studio .year }}
+  {{- with . }}{{ $meta = $meta | append (string .) }}{{ end }}
+  {{- end }}
+  {{- with $meta }}
+  <p class="meta">{{ delimit . " · " }}</p>
+  {{- end }}
+  {{- with .platforms }}
+  <ul class="chips">
+    {{- range . }}
+    <li>{{ . }}</li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- with .links }}
+  <p class="shipped-links">
+    {{- range . }}
+    <a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>
+    {{- end }}
+  </p>
+  {{- end }}
+</li>

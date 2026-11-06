@@ -1,0 +1,33 @@
+{{- /* Deals a poster scene to every project in a section, returned as a dict keyed by permalink.
+       Takes the section. Each project starts at the scene its title hashes to and moves on until one is
+       free, so no scene repeats until all are used. Oldest projects deal first, so a new project leaves
+       the others alone. poster_scene in front matter picks one by name. */ -}}
+{{- $names := slice "skyline" "sunburst" "ziggurat" "peaks" "lighthouse" "airship" "viaduct" "clockwork" "castle" "constellation" -}}
+{{- $count := len $names -}}
+{{- $pages := .RegularPages.ByDate -}}
+{{- $picked := dict -}}
+{{- $used := slice -}}
+{{- range $pages -}}
+  {{- with .Params.poster_scene -}}
+    {{- if not (in $names .) -}}{{- errorf "poster_scene %q is not one of %s" . (delimit $names ", ") -}}{{- end -}}
+    {{- $used = $used | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- range $pages -}}
+  {{- if .Params.poster_scene -}}
+    {{- $picked = merge $picked (dict .RelPermalink .Params.poster_scene) -}}
+  {{- else -}}
+    {{- if ge (len $used) $count -}}{{- $used = slice -}}{{- end -}}
+    {{- $start := mod (hash.FNV32a (printf "%s|scene" .Title)) $count -}}
+    {{- $page := . -}}
+    {{- range $i := seq 0 (sub $count 1) -}}
+      {{- $name := index $names (mod (add $start $i) $count) -}}
+      {{- if not (in $used $name) -}}
+        {{- $used = $used | append $name -}}
+        {{- $picked = merge $picked (dict $page.RelPermalink $name) -}}
+        {{- break -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $picked -}}

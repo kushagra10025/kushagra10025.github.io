@@ -1,0 +1,52 @@
+{{- /* Follows Projects, with no nav entry of its own. Without JavaScript the track scrolls by hand and the buttons stay hidden. */ -}}
+{{- with hugo.Data.testimonials.entries }}
+<section id="testimonials" class="section testimonials" aria-labelledby="testimonials-title">
+  <header class="section-head">
+    <h2 id="testimonials-title">Testimonials</h2>
+    <div class="quotes-nav" data-quotes-nav hidden>
+      <button type="button" data-quotes-pause aria-label="Pause testimonials" aria-pressed="false">
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+      </button>
+      <button type="button" data-quotes-step="-1" aria-label="Previous testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+      </button>
+      <button type="button" data-quotes-step="1" aria-label="Next testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </header>
+  <ul class="quotes" tabindex="0" aria-label="Testimonials, scrolls sideways">
+    {{- range . }}
+    <li>
+      <figure>
+        <blockquote>{{ .quote }}</blockquote>
+        <figcaption>
+          {{- /* The name sits beside the picture, so the picture needs no text of its own. */}}
+          {{- with .image }}
+          {{- with resources.Get . }}
+          {{- $face := cond (eq .MediaType.SubType "svg") . (.Fill "112x112 Center") }}
+          <img class="quote-face" src="{{ $face.RelPermalink }}" alt="" width="56" height="56" loading="lazy">
+          {{- else }}
+          {{- errorf "data/testimonials.yaml: image %q is not in assets/" . }}
+          {{- end }}
+          {{- else }}
+          <svg class="quote-face" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9" r="4.25"/><path d="M3.5 24c0-5.5 3.8-8.75 8.5-8.75s8.5 3.25 8.5 8.75z"/></svg>
+          {{- end }}
+          <div>
+          <span>{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .name }}{{ with .url }}</a>{{ end }}</span>
+          {{- $meta := slice }}
+          {{- range slice .role .company }}
+          {{- with . }}{{ $meta = $meta | append . }}{{ end }}
+          {{- end }}
+          {{- with $meta }}
+          <p class="meta">{{ delimit . ", " }}</p>
+          {{- end }}
+          </div>
+        </figcaption>
+      </figure>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

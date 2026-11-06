@@ -1,0 +1,9 @@
+name = "KP Portfolio Theme v1"
+description = "A dark Art Deco portfolio for game developers, with a disc shelf that re-themes the whole site."
+tags = ["portfolio", "dark", "light", "blog", "search"]
+features = ["day and night themes", "site search", "keyboard shortcuts", "per-game colour themes"]
+min_version = "0.169.0"
+
+[author]
+  name = "Kushagra"
+  homepage = "https://github.com/kushagra10025"

@@ -1,0 +1,44 @@
+{{- /* Sits above the menu's sections and is no .section itself, so it takes no nav entry or keyboard stop.
+  The strip shows the featured titles, or all of them if none is. Any others wait in the dialog, which credits.js opens. */ -}}
+{{- $titles := hugo.Data.shipped.titles }}
+{{- $profile := hugo.Data.shipped.profile }}
+{{- with $titles }}
+{{- $featured := where . "featured" true }}
+{{- $more := and $featured (lt (len $featured) (len .)) }}
+<section id="shipped" class="shipped" aria-labelledby="shipped-title">
+  <div class="shipped-head">
+    <h2 id="shipped-title">Shipped</h2>
+    {{- if $more }}
+    <button class="shipped-open" type="button" data-credits-open aria-haspopup="dialog" hidden>See all {{ len . }}</button>
+    {{- else }}
+    {{- with $profile }}
+    <a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>
+    {{- end }}
+    {{- end }}
+  </div>
+  <ul class="shipped-list">
+    {{- range $featured | default . }}
+    {{- partial "shipped-title.html" . }}
+    {{- end }}
+  </ul>
+  {{- if $more }}
+  <dialog class="credits" id="shipped-all" aria-labelledby="credits-title">
+    <header>
+      <h2 id="credits-title">All credits</h2>
+      <span class="trophies-count">{{ len . }} titles</span>
+    </header>
+    <ul class="credits-list">
+      {{- range . }}
+      {{- partial "shipped-title.html" . }}
+      {{- end }}
+    </ul>
+    <form method="dialog">
+      {{- with $profile }}
+      <a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>
+      {{- end }}
+      <button class="trophies-close">Close</button>
+    </form>
+  </dialog>
+  {{- end }}
+</section>
+{{- end }}

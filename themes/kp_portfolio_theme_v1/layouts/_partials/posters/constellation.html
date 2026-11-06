@@ -1,0 +1,27 @@
+{{- /* A crescent and a star chart over rolling hills. Takes dict "title", "layer". */ -}}
+{{- $seed := hash.FNV32a (printf "%s|constellation" .title) -}}
+{{- if eq .layer "back" -}}
+{{- $mx := add 200 (mod $seed 400) -}}
+{{- $my := add 248 (mod (div $seed 3) 20) -}}
+<path class="art-moon" d="M{{ $mx }} {{ sub $my 70 }}A70 70 0 1 0 {{ $mx }} {{ add $my 70 }}A54 70 0 1 1 {{ $mx }} {{ sub $my 70 }}Z"/>
+{{- range $chart := seq 0 1 -}}
+  {{- $line := "" -}}
+  {{- $dots := "" -}}
+  {{- range $i := seq 0 5 -}}
+    {{- $star := hash.FNV32a (printf "%s|chart|%d|%d" $.title $chart $i) -}}
+    {{- $x := add (add 40 (mul $chart 440)) (mul $i 56) (mod $star 30) -}}
+    {{- $y := add 180 (mod (div $star 3) 130) -}}
+    {{- $line = printf "%s%s%d %d" $line (cond (eq $i 0) "M" "L") $x $y -}}
+    {{- $dots = printf "%s<circle class=\"art-star\" cx=\"%d\" cy=\"%d\" r=\"%d\"/>" $dots $x $y (add 5 (mod (div $star 5) 5)) -}}
+  {{- end }}
+<path class="art-line" d="{{ $line }}"/>
+{{ $dots | safeHTML }}
+{{- end -}}
+{{- range $i := seq 0 25 -}}
+  {{- $star := hash.FNV32a (printf "%s|dust|%d" $.title $i) }}
+<circle class="art-window" cx="{{ mod $star 800 }}" cy="{{ add 110 (mod (div $star 9) 480) }}" r="{{ add 1 (mod (div $star 5) 3) }}"/>
+{{- end }}
+<path class="art-far" d="M0 800V560Q200 {{ add 470 (mod (div $seed 7) 60) }} 400 590T800 540V800Z"/>
+{{- else }}
+<path class="art-near" d="M0 800V650Q240 {{ add 570 (mod (div $seed 11) 50) }} 460 660T800 630V800Z"/>
+{{- end -}}

@@ -1,0 +1,34 @@
+{{- /* How long a role lasted, from its period ("Mar 2023 – Present"), counting both end months.
+  A role's own `duration` wins. Returns "" when the period can't be read, such as a bare year. */}}
+{{- $out := .duration | default "" }}
+{{- if and (not $out) .period }}
+  {{- $months := dict "jan" 1 "feb" 2 "mar" 3 "apr" 4 "may" 5 "jun" 6 "jul" 7 "aug" 8 "sep" 9 "oct" 10 "nov" 11 "dec" 12 }}
+  {{- $points := slice }}
+  {{- range split .period "–" }}
+    {{- $end := trim . " " }}
+    {{- if eq (lower $end) "present" }}
+      {{- $points = $points | append (add (mul now.Year 12) (int (now.Format "1"))) }}
+    {{- else }}
+      {{- $parts := split $end " " }}
+      {{- if eq (len $parts) 2 }}
+        {{- $m := index $months (lower (substr (index $parts 0) 0 3)) }}
+        {{- $y := index $parts 1 }}
+        {{- if and $m (findRE `^\d{4}$` $y) }}
+          {{- $points = $points | append (add (mul (int $y) 12) $m) }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- if eq (len $points) 2 }}
+    {{- $total := add (sub (index $points 1) (index $points 0)) 1 }}
+    {{- if gt $total 0 }}
+      {{- $y := div $total 12 }}
+      {{- $m := mod $total 12 }}
+      {{- $bits := slice }}
+      {{- with $y }}{{ $bits = $bits | append (printf "%d %s" . (cond (eq . 1) "yr" "yrs")) }}{{ end }}
+      {{- with $m }}{{ $bits = $bits | append (printf "%d %s" . (cond (eq . 1) "mo" "mos")) }}{{ end }}
+      {{- $out = delimit $bits " " }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return $out }}

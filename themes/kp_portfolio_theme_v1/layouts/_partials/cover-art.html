@@ -1,0 +1,25 @@
+{{- /* A Deco poster generated from the project title: the same title always draws the same details.
+       Takes a project page. Every random choice below hashes the title with a position, and
+       cover-art-scenes.html deals the scene from posters/. Each scene draws in two layers, around the letters.
+       poster_text in front matter replaces the initials. */ -}}
+{{- $title := .Title -}}
+{{- $name := index (split $title " - ") 0 -}}
+{{- $letters := "" -}}
+{{- range split $name " " -}}
+  {{- if and (not (in (slice "and" "the" "for" "of" "a") (lower .))) (lt (strings.RuneCount $letters) 3) -}}
+    {{- $letters = printf "%s%s" $letters (upper (substr . 0 1)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $letters = or .Params.poster_text $letters (upper (substr $title 0 1)) -}}{{- /* A title of only skipped words still needs a letter. */ -}}
+{{- /* League Gothic runs about 0.4em a character, so longer text steps down to fit the 720 wide poster. */ -}}
+{{- $size := math.Min 300 (div 1800 (strings.RuneCount $letters)) -}}
+{{- $tones := slice "brass" "patina" "ember" "moss" "violet" -}}
+{{- $tone := index $tones (mod (div (hash.FNV32a (printf "%s|tone" $title)) 97) (len $tones)) -}}
+{{- $scene := printf "posters/%s.html" (index (partialCached "cover-art-scenes.html" .CurrentSection .CurrentSection.RelPermalink) .RelPermalink) -}}
+<div class="cover-art art-{{ $tone }}" aria-hidden="true">
+  <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
+    {{- partial $scene (dict "title" $title "layer" "back") }}
+    <text class="art-mono" x="400" y="530" text-anchor="middle" font-size="{{ $size }}">{{ $letters }}</text>
+    {{- partial $scene (dict "title" $title "layer" "front") }}
+  </svg>
+</div>

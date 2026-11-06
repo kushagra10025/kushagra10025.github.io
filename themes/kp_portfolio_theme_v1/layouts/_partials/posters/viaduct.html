@@ -1,0 +1,31 @@
+{{- /* A two-tier railway viaduct crossing a river. Takes dict "title", "layer". */ -}}
+{{- $seed := hash.FNV32a (printf "%s|viaduct" .title) -}}
+{{- if eq .layer "back" -}}
+{{- partial "posters/moon.html" .title }}
+{{- $spans := add 4 (mod $seed 3) -}}
+{{- $width := div 800 $spans -}}
+{{- $radius := sub (div $width 2) 12 -}}
+{{- $deck := add 330 (mod (div $seed 3) 50) -}}
+{{- $upper := "" -}}
+{{- $lower := "" -}}
+{{- range $i := seq 0 (sub $spans 1) -}}
+  {{- $mid := add (mul $i $width) (div $width 2) -}}
+  {{- $lower = printf "%sM%d 800V%dA%d %d 0 0 1 %d %dV800Z" $lower (sub $mid $radius) (add $deck 200) $radius $radius (add $mid $radius) (add $deck 200) -}}
+{{- end -}}
+{{- $small := div $width 2 -}}
+{{- $inner := sub (div $small 2) 8 -}}
+{{- range $i := seq 0 (sub (mul $spans 2) 1) -}}
+  {{- $mid := add (mul $i $small) (div $small 2) -}}
+  {{- $upper = printf "%sM%d %dV%dA%d %d 0 0 1 %d %dV%dZ" $upper (sub $mid $inner) (add $deck 118) (add $deck 66) $inner $inner (add $mid $inner) (add $deck 66) (add $deck 118) -}}
+{{- end }}
+<path class="art-far" fill-rule="evenodd" d="M0 {{ $deck }}H800V800H0Z{{ $upper }}{{ $lower }}"/>
+<path class="art-line" d="M0 {{ add $deck 18 }}H800M0 {{ add $deck 138 }}H800"/>
+{{- $cars := "" -}}
+{{- $start := add 90 (mod (div $seed 11) 340) -}}
+{{- range $i := seq 0 3 -}}
+  {{- $cars = printf "%sM%d %dh74v-34h-74z" $cars (add $start (mul $i 82)) (sub $deck 4) -}}
+{{- end }}
+<path class="art-far" d="{{ $cars }}"/>
+{{- else }}
+<path class="art-near" d="M0 800V662Q200 626 400 662T800 662V800Z"/>
+{{- end -}}

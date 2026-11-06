@@ -1,0 +1,47 @@
+{{- /* Double-click a record: the same tokens, rebuilt around that game's hue. Lightness and chroma
+   stay fixed so every hue keeps its contrast. Only games in data/games.yaml match, so a visitor
+   who saved a game since renamed or removed just gets the original colours. */ -}}
+{{- with hugo.Data.games.games }}
+{{- $all := slice }}
+{{- range . }}{{ $all = $all | append (printf `[data-game="%s"]` (partial "game-identity.html" .).slug) }}{{ end }}
+{{- $selector := delimit $all ", " }}
+@supports (color: oklch(from red l c h)) {
+:root:is({{ $selector }}) {
+  --game: hsl(var(--game-hue) 80% 50%);
+  --ground: light-dark(oklch(from var(--game) 0.9 0.035 h), oklch(from var(--game) 0.16 0.02 h));
+  --ground-raised: light-dark(oklch(from var(--game) 0.86 0.04 h), oklch(from var(--game) 0.2 0.025 h));
+  --panel: light-dark(oklch(from var(--game) 0.94 0.03 h), oklch(from var(--game) 0.25 0.03 h));
+  --line: light-dark(oklch(from var(--game) 0.63 0.05 h), oklch(from var(--game) 0.42 0.04 h));
+  --text: light-dark(oklch(from var(--game) 0.22 0.02 h), oklch(from var(--game) 0.93 0.025 h));
+  --muted: light-dark(oklch(from var(--game) 0.38 0.02 h), oklch(from var(--game) 0.78 0.02 h));
+  --brass: light-dark(oklch(from var(--game) 0.44 0.1 h), oklch(from var(--game) 0.78 0.13 h));
+  --on-brass: light-dark(oklch(from var(--game) 0.95 0.02 h), oklch(from var(--game) 0.17 0.02 h));
+  --patina: light-dark(oklch(from var(--game) 0.42 0.08 calc(h + 150)), oklch(from var(--game) 0.78 0.1 calc(h + 150)));
+  --ember: light-dark(oklch(from var(--game) 0.44 0.12 calc(h + 40)), oklch(from var(--game) 0.74 0.14 calc(h + 40)));
+  --moss: light-dark(oklch(from var(--game) 0.44 0.1 calc(h + 110)), oklch(from var(--game) 0.76 0.13 calc(h + 110)));
+  --violet: light-dark(oklch(from var(--game) 0.44 0.12 calc(h - 70)), oklch(from var(--game) 0.74 0.12 calc(h - 70)));
+  --sky-far: light-dark(oklch(from var(--game) 0.79 0.05 h), oklch(from var(--game) 0.27 0.04 h));
+  --sky-mid: light-dark(oklch(from var(--game) 0.55 0.03 h), oklch(from var(--game) 0.21 0.03 h));
+  --sky-near: light-dark(oklch(from var(--game) 0.22 0.02 h), oklch(from var(--game) 0.11 0.015 h));
+  --window: light-dark(oklch(from var(--game) 0.9 0.035 h), oklch(from var(--game) 0.78 0.13 h));
+  --moon: light-dark(oklch(from var(--game) 0.66 0.13 h), oklch(from var(--game) 0.88 0.05 h));
+  --mist: light-dark(oklch(from var(--game) 0.9 0.035 h / 0.75), oklch(from var(--game) 0.36 0.06 h / 0.6));
+  --glow: light-dark(oklch(from var(--game) 0.66 0.13 h / 0.35), oklch(from var(--game) 0.78 0.1 h / 0.3));
+}
+
+/* Pictures can't read tokens, so turn them from the hue they were drawn in. */
+[data-game] .brand img { filter: hue-rotate(calc((var(--game-hue) - 39) * 1deg)); }
+[data-game] .academic-cards img { filter: grayscale(1) sepia(1) saturate(1.8) hue-rotate(calc((var(--game-hue) - 35) * 1deg)); } /* Each card has its own hue, so tint from grey. */
+{{- range . }}
+{{- $game := partial "game-identity.html" . }}
+{{- partial "palette-check.html" (dict "title" .title "palette" .palette) }}
+
+:root[data-game="{{ $game.slug }}"] {
+  --game-hue: {{ $game.hue }};
+  {{- range $token, $value := .palette }}
+  --{{ $token }}: {{ if reflect.IsSlice $value }}light-dark({{ index $value 0 }}, {{ index $value 1 }}){{ else }}{{ $value }}{{ end }};
+  {{- end }}
+}
+{{- end }}
+}
+{{- end }}

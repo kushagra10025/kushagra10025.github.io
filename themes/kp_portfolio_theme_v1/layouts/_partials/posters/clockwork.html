@@ -1,0 +1,18 @@
+{{- /* Meshed gears behind the letters. Takes dict "title", "layer". */ -}}
+{{- $seed := hash.FNV32a (printf "%s|clockwork" .title) -}}
+{{- if eq .layer "back" -}}
+{{- $big := add 14 (mul 2 (mod $seed 5)) -}}
+{{- $left := add 130 (mod (div $seed 3) 60) -}}
+{{- $right := sub 670 (mod (div $seed 5) 60) }}
+<path class="art-far" d="{{ partial "posters/gear-path.html" (dict "x" 400 "y" 410 "r" 300 "teeth" $big) }}"/>
+<circle class="art-line" cx="400" cy="410" r="212"/>
+<g class="art-moon">
+  <path d="{{ partial "posters/gear-path.html" (dict "x" $left "y" 250 "r" 72 "teeth" 9) }}"/>
+  <circle class="art-hub" cx="{{ $left }}" cy="250" r="21"/>
+</g>
+<path class="art-window" d="{{ partial "posters/gear-path.html" (dict "x" $right "y" 256 "r" 56 "teeth" 8) }}"/>
+{{- else }}
+<path class="art-near" d="{{ partial "posters/gear-path.html" (dict "x" 110 "y" 800 "r" 190 "teeth" 12) }}"/>
+<path class="art-near" d="{{ partial "posters/gear-path.html" (dict "x" 690 "y" 800 "r" 190 "teeth" 12) }}"/>
+<path class="art-near" d="{{ partial "posters/gear-path.html" (dict "x" 400 "y" 820 "r" 150 "teeth" 10) }}"/>
+{{- end -}}

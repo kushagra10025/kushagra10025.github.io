@@ -1,0 +1,2 @@
+{{- /* One entry in the phone tab bar. Takes dict "entry" and "page". */ -}}
+<li><a class="tabbar-link" href="{{ partial "nav-url.html" . }}"{{ if hasPrefix .entry.URL "http" }} target="_blank" rel="noopener"{{ end }}{{ if and (not .page.IsHome) (eq .page.Section .entry.Identifier) }} aria-current="page"{{ end }}>{{ partial "nav-icon.html" .entry.Identifier }}<span>{{ .entry.Name }}</span></a></li>

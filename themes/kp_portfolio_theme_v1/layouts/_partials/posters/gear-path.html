@@ -1,0 +1,10 @@
+{{- /* Returns the path of a toothed wheel. Takes dict "x", "y", "r", "teeth". */ -}}
+{{- $step := div 360.0 .teeth -}}
+{{- $root := mul .r 0.84 -}}
+{{- $path := "M" -}}
+{{- range $i := seq 0 (sub (mul .teeth 4) 1) -}}
+  {{- $angle := math.ToRadians (mul $step (div (float $i) 4.0)) -}}
+  {{- $radius := cond (in (slice 1 2) (mod $i 4)) $.r $root -}}
+  {{- $path = printf "%s%.1f %.1f%s" $path (add $.x (mul $radius (math.Cos $angle))) (add $.y (mul $radius (math.Sin $angle))) (cond (eq $i (sub (mul $.teeth 4) 1)) "Z" "L") -}}
+{{- end -}}
+{{- return $path -}}

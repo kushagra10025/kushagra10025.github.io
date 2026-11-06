@@ -1,0 +1,38 @@
+{{- /* The phone navigation. Five tabs fit. A longer menu keeps Contact and the first entries, and moves the rest behind More, Home included: the brand already links there. */ -}}
+{{- $page := . -}}
+{{- $menu := partialCached "nav-menu.html" . -}}
+{{- $tabs := slice -}}
+{{- $sheet := slice -}}
+{{- if gt (len $menu) 5 -}}
+  {{- $contact := where $menu "Identifier" "contact" -}}
+  {{- $room := sub 4 (len $contact) -}}
+  {{- range where $menu "Identifier" "ne" "contact" -}}
+    {{- if and (lt (len $tabs) $room) (ne .Identifier "home") -}}
+      {{- $tabs = $tabs | append . -}}
+    {{- else -}}
+      {{- $sheet = $sheet | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $contact -}}{{- $tabs = $tabs | append . -}}{{- end -}}
+{{- else -}}
+  {{- range $menu -}}{{- $tabs = $tabs | append . -}}{{- end -}}
+{{- end -}}
+<nav class="tabbar" aria-label="Main">
+  <ul>
+    {{- range $tabs }}
+    {{ partial "tabbar-link.html" (dict "entry" . "page" $page) }}
+    {{- end }}
+    {{- with $sheet }}
+    <li><button class="tabbar-link" type="button" popovertarget="tabbar-sheet">{{ partial "nav-icon.html" "more" }}<span>More</span></button></li>
+    {{- end }}
+  </ul>
+  {{- with $sheet }}
+  <div class="tabbar-sheet" id="tabbar-sheet" popover>
+    <ul>
+      {{- range . }}
+      {{ partial "tabbar-link.html" (dict "entry" . "page" $page) }}
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</nav>

@@ -1,0 +1,29 @@
+{{ define "main" }}
+<article class="reading">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+      · {{ .ReadingTime }} min read
+    </p>
+    {{- with .GetTerms "tags" }}
+    <ul class="chips">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </header>
+  {{- with .Params.cover }}
+  <div class="reading-media">{{ partial "cover.html" (dict "page" $ "alt" $.Params.cover_alt) }}</div>
+  {{- end }}
+  <div class="reading-rail">
+    {{- partial "related-projects.html" . }}
+    {{- partial "toc.html" . }}
+  </div>
+  <div class="reading-body">
+    <div class="prose">{{ .Content }}</div>
+  </div>
+</article>
+{{- partial "read-on.html" (dict "page" . "label" "Next post") }}
+{{ end }}

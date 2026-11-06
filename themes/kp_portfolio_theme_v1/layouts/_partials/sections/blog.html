@@ -1,0 +1,19 @@
+{{- with site.GetPage "/blog" }}
+<section id="blog" class="section section-slim">
+  <header class="section-head">
+    <h2>{{ .Title }}</h2>
+    {{- if .RegularPages }}
+    <a href="{{ .RelPermalink }}">See all</a>
+    {{- end }}
+  </header>
+  {{- with .RegularPages }}
+  <ul class="post-list">
+    {{- range first 3 .ByDate.Reverse }}
+    {{- partial "post-row.html" . }}
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="lede">Technical posts are on the way.</p>
+  {{- end }}
+</section>
+{{- end }}

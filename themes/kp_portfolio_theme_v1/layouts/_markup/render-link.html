@@ -1,0 +1,5 @@
+{{- /* Markdown links. One that leaves the site opens in a new tab. */ -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $external := and (hasPrefix $url.Scheme "http") (ne $url.Host (urls.Parse site.BaseURL).Host) -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /* Chomp the trailing newline, or it lands inside the sentence. */ -}}

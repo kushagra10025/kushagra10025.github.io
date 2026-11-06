@@ -1,0 +1,44 @@
+# Order here is display order. Double-clicking a record recolours the whole site around its hue.
+# hue (0-360) colours the disc and the site. cover is optional square art in assets/.
+# For exact colours, add palette with any tokens from the top of main.css, as [day, night] or
+# one value for both.
+games:
+  - title: Red Dead Redemption 2
+    year: 2018
+    genre: Action Adventure
+    blurb: Emotional Storytelling, and Deep Attention to Detail.
+    hue: 12
+    cover: images/games/icon_rdr2.png
+  - title: Cyberpunk 2077
+    year: 2020
+    genre: Action RPG
+    blurb: Immersive Cyberpunk Atmosphere, and Visceral First-Person Action.
+    hue: 205
+    cover: images/games/icon_cyberpunk2077.png
+  - title: Civilization VI
+    year: 2016
+    genre: 4X Strategy
+    blurb: Strategic Depth, and Endless "One More Turn" Addiction.
+    hue: 150
+    cover: images/games/icon_civ6.png
+    palette:
+      ground: ["#efe9d6", "#0b1510"]
+      brass: ["#176640", "#2fb36f"]
+  - title: Dark Souls Remastered
+    year: 2018
+    genre: Souls-like
+    blurb: Punishing Challenge, and Interconnected World Design.
+    hue: 280
+    cover: images/games/icon_ds.png
+  - title: Far Cry 3
+    year: 2012
+    genre: Action Adventure
+    blurb: Dynamic Open-World Chaos, and Memorable Villain Storytelling.
+    hue: 45
+    cover: images/games/icon_fc3.png
+  - title: Split Fiction
+    year: 2025
+    genre: Co-Op Adventure
+    blurb: Creative Mechanics, and Seamless Two-Player Cooperation.
+    hue: 335
+    cover: images/games/icon_splitfiction.png

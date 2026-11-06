@@ -1,0 +1,35 @@
+# Most recent first. The hero plate reads the first role.
+roles:
+  - title: Technical Designer
+    company: Ubisoft India
+    period: Apr 2026 – Present
+    location: Pune, MH, IND
+    summary: Driving tool development and workflow optimization to streaming content creation and system stability.
+    highlights:
+      - Designed and developed automated tools and custom editor utilities, boosting content creation efficiency by 40%.
+      - Maintained live-operation systems enabling runtime in-game event updates with minimal reliance on server/client patches.
+  - title: Junior Technical Designer
+    company: Ubisoft India
+    period: Feb 2024 – Mar 2026
+    location: Pune, MH, IND
+    summary: Focused on pipeline optimization, rapid prototyping, and cross-functional gameplay implementation.
+    highlights:
+      - Identified pipeline bottlenecks and optimized workflows to improve iteration speed for designers.
+      - Supported narrative implementation by collaborating with Cinematic Designers to setup NPC behaviors, dialog flows, and sequences.
+      - Collaborated with UI/UX designers to integrate in-game and editor UI systems seamlessly with core gameplay.
+  - title: Intern Technical Animator
+    company: Ubisoft India
+    period: Aug 2023 – Feb 2024
+    location: Pune, MH, IND
+    summary: Developed state graphs and optimized animation workflows.
+    highlights:
+      - Implemented animation state graphs and rigs across gameplay systems to meet design objectives.
+      - Optimized asset integration workflows between DCC tools and Anvil Engine, cutting iteration speed by 20%.
+  - title: Junior Game Developer
+    company: Rendered Ideas
+    period: Mar 2023 – Jul 2023
+    location: Bengaluru, KA, IND
+    summary: Optimized low-end device performance and built custom mobile workflow tools.
+    highlights:
+      - Optimized performance and frame rates across low-end devices for multi-platform projects.
+      - Developed custom tools to enhance mobile build and testing workflows, reducing development time.

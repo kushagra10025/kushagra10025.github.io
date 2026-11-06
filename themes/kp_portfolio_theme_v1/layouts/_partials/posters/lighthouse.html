@@ -1,0 +1,24 @@
+{{- /* A lighthouse sweeping the sky above scalloped waves. Takes dict "title", "layer". */ -}}
+{{- $seed := hash.FNV32a (printf "%s|lighthouse" .title) -}}
+{{- $x := cond (eq (mod $seed 2) 0) 140 660 -}}
+{{- $reach := cond (eq $x 140) 800 0 -}}
+{{- if eq .layer "back" -}}
+{{- $lamp := add 225 (mod (div $seed 3) 30) }}
+<path class="art-window" d="M{{ $x }} {{ $lamp }}L{{ $reach }} {{ sub $lamp 110 }}V{{ sub $lamp 40 }}Z" opacity="0.5"/>
+<path class="art-window" d="M{{ $x }} {{ $lamp }}L{{ $reach }} {{ add $lamp 30 }}V{{ add $lamp 100 }}Z" opacity="0.5"/>
+<path class="art-far" d="M{{ sub $x 72 }} 800L{{ sub $x 36 }} {{ add $lamp 36 }}H{{ add $x 36 }}L{{ add $x 72 }} 800Z"/>
+<path class="art-line" d="M{{ sub $x 54 }} {{ add $lamp 90 }}H{{ add $x 54 }}M{{ sub $x 62 }} {{ add $lamp 200 }}H{{ add $x 62 }}M{{ sub $x 68 }} {{ add $lamp 310 }}H{{ add $x 68 }}"/>
+<path class="art-far" d="M{{ sub $x 56 }} {{ add $lamp 36 }}H{{ add $x 56 }}V{{ add $lamp 22 }}H{{ add $x 34 }}V{{ sub $lamp 24 }}L{{ $x }} {{ sub $lamp 60 }}L{{ sub $x 34 }} {{ sub $lamp 24 }}V{{ add $lamp 22 }}H{{ sub $x 56 }}Z"/>
+<circle class="art-star" cx="{{ $x }}" cy="{{ $lamp }}" r="17"/>
+{{- else -}}
+{{- $waves := "" -}}
+{{- range $row := seq 0 2 -}}
+  {{- $y := add 610 (mul $row 62) -}}
+  {{- $shift := mul (mod $row 2) 60 -}}
+  {{- range $i := seq -1 7 -}}
+    {{- $left := sub (mul $i 120) $shift -}}
+    {{- $waves = printf "%sM%d %dA60 60 0 0 1 %d %dV800H%dZ" $waves $left $y (add $left 120) $y $left -}}
+  {{- end -}}
+{{- end }}
+<path class="art-near" d="{{ $waves }}"/>
+{{- end -}}

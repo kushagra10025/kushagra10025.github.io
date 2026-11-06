@@ -1,0 +1,98 @@
+<svg viewBox="0 0 1040 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nj-proc-title nj-proc-desc">
+  <title id="nj-proc-title">NudgeJudge's processes</title>
+  <desc id="nj-proc-desc">A short-lived launch process opens the first link itself and forwards later links to a small resident tray host; the browser extension's native host also hands links to the tray host; the tray host opens browsers, starts a separate UI process only when a window is needed, and both share config.json.</desc>
+  <defs>
+    <marker id="nj-proc-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m" points="0 0, 8 3, 0 6"/></marker>
+    <marker id="nj-proc-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m-accent" points="0 0, 8 3, 0 6"/></marker>
+  </defs>
+
+  <!-- Connectors -->
+  <line class="e" x1="200" y1="96" x2="260" y2="96" marker-end="url(#nj-proc-arrow)"/>
+  <line class="e e-accent" x1="472" y1="76" x2="804" y2="76" marker-end="url(#nj-proc-arrow-accent)"/>
+  <path class="e" d="M 384,120 V 216 Q 384,224 392,224 H 532" marker-end="url(#nj-proc-arrow)"/>
+  <line class="e" x1="200" y1="392" x2="260" y2="392" marker-end="url(#nj-proc-arrow)"/>
+  <path class="e" d="M 416,360 V 256 Q 416,248 424,248 H 532" marker-end="url(#nj-proc-arrow)"/>
+  <path class="e e-accent" d="M 744,236 H 904 Q 912,236 912,228 V 124" marker-end="url(#nj-proc-arrow-accent)"/>
+  <path class="e" d="M 680,272 V 384 Q 680,392 688,392 H 804" marker-end="url(#nj-proc-arrow)"/>
+  <line class="e e-dash" x1="600" y1="272" x2="600" y2="452"/>
+  <path class="e e-dash" d="M 912,424 V 476 Q 912,484 904,484 H 748"/>
+
+  <!-- Arrow labels -->
+  <rect class="mask" x="212" y="72" width="36" height="12" rx="2"/>
+  <text class="t-label" x="230" y="81" text-anchor="middle">URL</text>
+  <rect class="mask" x="584" y="52" width="112" height="12" rx="2"/>
+  <text class="t-label t-accent" x="640" y="61" text-anchor="middle">FIRST LINK, ~20 MS</text>
+  <rect class="mask" x="296" y="164" width="80" height="12" rx="2"/>
+  <text class="t-label" x="374" y="173" text-anchor="end">LATER LINKS</text>
+  <rect class="mask" x="206" y="368" width="48" height="12" rx="2"/>
+  <text class="t-label" x="230" y="377" text-anchor="middle">STDIO</text>
+  <rect class="mask" x="424" y="300" width="68" height="12" rx="2"/>
+  <text class="t-label" x="426" y="309">HAND OFF</text>
+  <rect class="mask" x="920" y="168" width="52" height="12" rx="2"/>
+  <text class="t-label t-accent" x="922" y="177">LAUNCH</text>
+  <rect class="mask" x="688" y="320" width="88" height="12" rx="2"/>
+  <text class="t-label" x="690" y="329">OPEN WINDOW</text>
+  <rect class="mask" x="520" y="360" width="72" height="12" rx="2"/>
+  <text class="t-label" x="590" y="369" text-anchor="end">RE-READS</text>
+  <rect class="mask" x="920" y="444" width="44" height="12" rx="2"/>
+  <text class="t-label" x="922" y="453">SAVES</text>
+
+  <!-- Nodes -->
+  <rect class="mask" x="24" y="56" width="176" height="72" rx="6"/>
+  <rect class="node" x="24" y="56" width="176" height="72" rx="6"/>
+  <text class="t-name" x="112" y="88" text-anchor="middle">Any app</text>
+  <text class="t-sub" x="112" y="108" text-anchor="middle">Teams, Slack, mail</text>
+
+  <rect class="mask" x="264" y="48" width="208" height="72" rx="6"/>
+  <rect class="node" x="264" y="48" width="208" height="72" rx="6"/>
+  <rect class="tag" x="272" y="54" width="72" height="13" rx="2"/>
+  <text class="t-tag" x="308" y="64" text-anchor="middle">SHORT-LIVED</text>
+  <text class="t-name" x="368" y="88" text-anchor="middle">Launch</text>
+  <text class="t-sub" x="368" y="108" text-anchor="middle">routes before UI</text>
+
+  <rect class="mask" x="808" y="48" width="208" height="76" rx="6"/>
+  <rect class="node-focal" x="808" y="48" width="208" height="76" rx="6"/>
+  <text class="t-name" x="912" y="82" text-anchor="middle">Browsers</text>
+  <text class="t-sub" x="912" y="102" text-anchor="middle">profiles, private</text>
+
+  <rect class="mask" x="536" y="200" width="208" height="72" rx="6"/>
+  <rect class="node" x="536" y="200" width="208" height="72" rx="6" style="stroke: var(--text)"/>
+  <rect class="tag" x="544" y="206" width="60" height="13" rx="2"/>
+  <text class="t-tag" x="574" y="216" text-anchor="middle">RESIDENT</text>
+  <text class="t-name" x="640" y="240" text-anchor="middle">Tray host</text>
+  <text class="t-sub" x="640" y="260" text-anchor="middle">3–5 MB, no Avalonia</text>
+
+  <rect class="mask" x="24" y="356" width="176" height="72" rx="6"/>
+  <rect class="node" x="24" y="356" width="176" height="72" rx="6"/>
+  <text class="t-name" x="112" y="388" text-anchor="middle">Extension</text>
+  <text class="t-sub" x="112" y="408" text-anchor="middle">Ctrl+Alt+click</text>
+
+  <rect class="mask" x="264" y="360" width="208" height="72" rx="6"/>
+  <rect class="node" x="264" y="360" width="208" height="72" rx="6"/>
+  <rect class="tag" x="272" y="366" width="72" height="13" rx="2"/>
+  <text class="t-tag" x="308" y="376" text-anchor="middle">SHORT-LIVED</text>
+  <text class="t-name" x="368" y="400" text-anchor="middle">Native host</text>
+  <text class="t-sub" x="368" y="420" text-anchor="middle">--native-host</text>
+
+  <rect class="mask" x="808" y="356" width="208" height="72" rx="6"/>
+  <rect class="node" x="808" y="356" width="208" height="72" rx="6"/>
+  <rect class="tag" x="816" y="362" width="72" height="13" rx="2"/>
+  <text class="t-tag" x="852" y="372" text-anchor="middle">SHORT-LIVED</text>
+  <text class="t-name" x="912" y="396" text-anchor="middle">UI process</text>
+  <text class="t-sub" x="912" y="416" text-anchor="middle">chooser, window</text>
+
+  <rect class="mask" x="536" y="456" width="208" height="56" rx="6"/>
+  <rect class="node-store" x="536" y="456" width="208" height="56" rx="6"/>
+  <text class="t-name" x="640" y="481" text-anchor="middle">config.json</text>
+  <text class="t-sub" x="640" y="500" text-anchor="middle">rules, browsers</text>
+
+  <!-- Legend -->
+  <line class="rule" x1="24" y1="548" x2="1016" y2="548"/>
+  <text class="t-tag" x="24" y="576">LEGEND</text>
+  <line class="e e-accent" x1="96" y1="572" x2="128" y2="572"/>
+  <text class="t-sub" x="136" y="576">opens a browser</text>
+  <line class="e" x1="288" y1="572" x2="320" y2="572"/>
+  <text class="t-sub" x="328" y="576">hands a link or order on</text>
+  <line class="e e-dash" x1="536" y1="572" x2="568" y2="572"/>
+  <text class="t-sub" x="576" y="576">shared settings file</text>
+</svg>

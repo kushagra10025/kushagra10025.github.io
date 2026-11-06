@@ -1,0 +1,23 @@
+{{- /*
+  A self-hosted video from assets/, with an optional poster image from assets/.
+  Usage: {{< video src="videos/demo.mp4" poster="images/demo.jpg" title="..." caption="..." >}}
+*/ -}}
+{{- partial "media-extras-css.html" . }}
+{{- $src := .Get "src" }}
+{{- $video := resources.Get $src }}
+{{- if not $video }}{{ errorf "%s: video %q not found in assets/" .Page.File.Path $src }}{{ end }}
+{{- $poster := "" }}
+{{- with .Get "poster" }}
+  {{- with resources.Get . }}{{ $poster = (.Resize "1600x webp q82").RelPermalink }}{{ else }}{{ errorf "%s: poster %q not found in assets/" $.Page.File.Path . }}{{ end }}
+{{- end }}
+<figure>
+  <video controls playsinline preload="metadata"{{ with $poster }} poster="{{ . }}"{{ end }}{{ with $.Get "title" }} aria-label="{{ . }}"{{ end }}>
+    <source src="{{ $video.RelPermalink }}" type="video/mp4">
+    {{- with $.Get "title" }}
+    <a href="{{ $video.RelPermalink }}">Download the video: {{ . }}</a>
+    {{- end }}
+  </video>
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | $.Page.RenderString }}</figcaption>
+  {{- end }}
+</figure>

@@ -1,0 +1,16 @@
+{{- /*
+  Inlines an SVG from assets/ so it can use the site's colour tokens and follow the day/night toggle.
+  Usage: {{< diagram src="diagrams/x.svg" caption="Markdown caption" >}}
+*/ -}}
+{{- partial "media-extras-css.html" . }}
+{{- $src := .Get "src" }}
+{{- with resources.Get $src }}
+<figure class="dg">
+  <div class="dg-scroll">{{ .Content | safeHTML }}</div>
+  {{- with $.Get "caption" }}
+  <figcaption>{{ . | $.Page.RenderString }}</figcaption>
+  {{- end }}
+</figure>
+{{- else }}
+  {{- errorf "%s: diagram %q not found in assets/" .Page.File.Path $src }}
+{{- end }}

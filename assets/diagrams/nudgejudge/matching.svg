@@ -1,0 +1,57 @@
+<svg viewBox="0 0 872 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nj-match-title nj-match-desc">
+  <title id="nj-match-title">How link conditions are matched</title>
+  <desc id="nj-match-desc">A link is parsed once into host, international host and path; exact-domain, wildcard and path-prefix conditions compile to plain string comparisons that take tens of nanoseconds, and only regular expressions use a regex engine, the non-backtracking one with a 50 ms cap.</desc>
+  <defs>
+    <marker id="nj-match-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m" points="0 0, 8 3, 0 6"/></marker>
+    <marker id="nj-match-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m-accent" points="0 0, 8 3, 0 6"/></marker>
+  </defs>
+
+  <!-- Link → match types -->
+  <path class="e" d="M 224,140 H 248 Q 256,140 256,132 V 80 Q 256,72 264,72 H 308" marker-end="url(#nj-match-arrow)"/>
+  <path class="e" d="M 224,164 H 276 Q 284,164 284,156 V 152 Q 284,144 292,144 H 308" marker-end="url(#nj-match-arrow)"/>
+  <path class="e" d="M 224,196 H 276 Q 284,196 284,204 V 208 Q 284,216 292,216 H 308" marker-end="url(#nj-match-arrow)"/>
+  <path class="e" d="M 224,220 H 248 Q 256,220 256,228 V 280 Q 256,288 264,288 H 308" marker-end="url(#nj-match-arrow)"/>
+
+  <!-- Match types → engines -->
+  <path class="e e-accent" d="M 496,72 H 532 Q 540,72 540,80 V 82 Q 540,90 548,90 H 596" marker-end="url(#nj-match-arrow-accent)"/>
+  <path class="e e-accent" d="M 496,144 H 544 Q 552,144 552,136 V 128 Q 552,120 560,120 H 596" marker-end="url(#nj-match-arrow-accent)"/>
+  <path class="e e-accent" d="M 496,216 H 556 Q 564,216 564,208 V 158 Q 564,150 572,150 H 596" marker-end="url(#nj-match-arrow-accent)"/>
+  <line class="e" x1="496" y1="288" x2="596" y2="288" marker-end="url(#nj-match-arrow)"/>
+
+  <!-- Nodes -->
+  <rect class="mask" x="24" y="116" width="200" height="128" rx="6"/>
+  <rect class="node" x="24" y="116" width="200" height="128" rx="6"/>
+  <text class="t-name" x="124" y="174" text-anchor="middle">Link, parsed once</text>
+  <text class="t-sub" x="124" y="194" text-anchor="middle">host, IDN host, path</text>
+
+  <rect class="mask" x="312" y="48" width="184" height="48" rx="6"/>
+  <rect class="node" x="312" y="48" width="184" height="48" rx="6"/>
+  <text class="t-name" x="328" y="68">Exact domain</text>
+  <text class="t-sub" x="328" y="86">www.youtube.com</text>
+
+  <rect class="mask" x="312" y="120" width="184" height="48" rx="6"/>
+  <rect class="node" x="312" y="120" width="184" height="48" rx="6"/>
+  <text class="t-name" x="328" y="140">Wildcard</text>
+  <text class="t-sub" x="328" y="158">*.atlassian.net</text>
+
+  <rect class="mask" x="312" y="192" width="184" height="48" rx="6"/>
+  <rect class="node" x="312" y="192" width="184" height="48" rx="6"/>
+  <text class="t-name" x="328" y="212">Path prefix</text>
+  <text class="t-sub" x="328" y="230">github.com/acme</text>
+
+  <rect class="mask" x="312" y="264" width="184" height="48" rx="6"/>
+  <rect class="node" x="312" y="264" width="184" height="48" rx="6"/>
+  <text class="t-name" x="328" y="284">Regular expression</text>
+  <text class="t-sub" x="328" y="302">^https://…mybank</text>
+
+  <rect class="mask" x="600" y="60" width="248" height="120" rx="6"/>
+  <rect class="node-focal" x="600" y="60" width="248" height="120" rx="6"/>
+  <text class="t-name" x="724" y="108" text-anchor="middle">Plain string checks</text>
+  <text class="t-sub" x="724" y="128" text-anchor="middle">13–36 ns per rule</text>
+  <text class="t-sub" x="724" y="146" text-anchor="middle">no regex engine at all</text>
+
+  <rect class="mask" x="600" y="252" width="248" height="72" rx="6"/>
+  <rect class="node" x="600" y="252" width="248" height="72" rx="6"/>
+  <text class="t-name" x="724" y="282" text-anchor="middle">Non-backtracking regex</text>
+  <text class="t-sub" x="724" y="302" text-anchor="middle">0.1–0.3 µs, 50 ms cap</text>
+</svg>

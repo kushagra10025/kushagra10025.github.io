@@ -1,0 +1,11 @@
+{{- /*
+  Overrides the theme's stat. Takes label, value and an optional unit.
+  The theme uppercases stat values, which turns "µs" into "ΜS" and "ms" into "MS",
+  so the unit is kept out of that transform.
+  Usage: {{< stat label="Check 66 rules" value="6.6" unit="µs" >}}
+*/ -}}
+{{- partial "media-extras-css.html" . }}
+<div>
+  <dt>{{ .Get "label" }}</dt>
+  <dd>{{ .Get "value" }}{{ with .Get "unit" }} <span class="stat-unit">{{ . }}</span>{{ end }}</dd>
+</div>

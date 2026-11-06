@@ -5,6 +5,11 @@ theme = "kp_portfolio_theme_v1"
 # Required: takes the search, tag and code highlighting settings from the theme's hugo.toml.
 _merge = "deep"
 
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
 [params]
   brand = "Portfolio"
   description = "Technical Designer crafting Gameplay Systems, Workflow Automations, and Developer Pipelines that power modern games."

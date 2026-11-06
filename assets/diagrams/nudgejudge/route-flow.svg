@@ -1,0 +1,93 @@
+<svg viewBox="0 0 1104 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="nj-route-title nj-route-desc">
+  <title id="nj-route-title">How one link is routed</title>
+  <desc id="nj-route-desc">A link is validated, passed straight to the primary browser if routing is off, otherwise checked against the rules; a match opens the rule's browser, and no match opens the chooser, whose Always option saves a new rule.</desc>
+  <defs>
+    <marker id="nj-route-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m" points="0 0, 8 3, 0 6"/></marker>
+    <marker id="nj-route-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m-accent" points="0 0, 8 3, 0 6"/></marker>
+  </defs>
+
+  <!-- Connectors: the happy path first -->
+  <line class="e e-accent" x1="168" y1="110" x2="188" y2="110" marker-end="url(#nj-route-arrow-accent)"/>
+  <line class="e e-accent" x1="336" y1="110" x2="372" y2="110" marker-end="url(#nj-route-arrow-accent)"/>
+  <line class="e e-accent" x1="520" y1="110" x2="556" y2="110" marker-end="url(#nj-route-arrow-accent)"/>
+  <line class="e e-accent" x1="712" y1="110" x2="740" y2="110" marker-end="url(#nj-route-arrow-accent)"/>
+  <line class="e e-accent" x1="888" y1="110" x2="924" y2="110" marker-end="url(#nj-route-arrow-accent)"/>
+
+  <!-- "No" exits -->
+  <line class="e" x1="264" y1="158" x2="264" y2="220" marker-end="url(#nj-route-arrow)"/>
+  <line class="e" x1="448" y1="158" x2="448" y2="220" marker-end="url(#nj-route-arrow)"/>
+  <line class="e" x1="816" y1="158" x2="816" y2="220" marker-end="url(#nj-route-arrow)"/>
+
+  <!-- Chooser: a pick opens the browser; "Always" also saves a rule -->
+  <path class="e" d="M 896,256 H 998 Q 1006,256 1006,248 V 150" marker-end="url(#nj-route-arrow)"/>
+  <path class="e e-dash" d="M 736,256 H 644 Q 636,256 636,248 V 146" marker-end="url(#nj-route-arrow)"/>
+
+  <!-- Arrow labels -->
+  <rect class="mask" x="340" y="86" width="28" height="12" rx="2"/>
+  <text class="t-label" x="354" y="95" text-anchor="middle">YES</text>
+  <rect class="mask" x="524" y="86" width="28" height="12" rx="2"/>
+  <text class="t-label" x="538" y="95" text-anchor="middle">YES</text>
+  <rect class="mask" x="892" y="86" width="28" height="12" rx="2"/>
+  <text class="t-label" x="906" y="95" text-anchor="middle">YES</text>
+  <rect class="mask" x="272" y="182" width="22" height="12" rx="2"/>
+  <text class="t-label" x="274" y="191">NO</text>
+  <rect class="mask" x="456" y="182" width="22" height="12" rx="2"/>
+  <text class="t-label" x="458" y="191">NO</text>
+  <rect class="mask" x="824" y="182" width="22" height="12" rx="2"/>
+  <text class="t-label" x="826" y="191">NO</text>
+  <rect class="mask" x="1014" y="190" width="52" height="12" rx="2"/>
+  <text class="t-label" x="1016" y="199">PICKED</text>
+  <rect class="mask" x="644" y="190" width="92" height="12" rx="2"/>
+  <text class="t-label" x="646" y="199">ALWAYS → RULE</text>
+
+  <!-- Nodes -->
+  <rect class="mask" x="16" y="78" width="152" height="64" rx="32"/>
+  <rect class="node" x="16" y="78" width="152" height="64" rx="32"/>
+  <text class="t-name" x="92" y="107" text-anchor="middle">Link arrives</text>
+  <text class="t-sub" x="92" y="126" text-anchor="middle">app or extension</text>
+
+  <polygon class="mask" points="264,62 336,110 264,158 192,110"/>
+  <polygon class="node" points="264,62 336,110 264,158 192,110"/>
+  <text class="t-name" x="264" y="115" text-anchor="middle">Valid URL?</text>
+
+  <polygon class="mask" points="448,62 520,110 448,158 376,110"/>
+  <polygon class="node" points="448,62 520,110 448,158 376,110"/>
+  <text class="t-name" x="448" y="115" text-anchor="middle">Routing on?</text>
+
+  <rect class="mask" x="560" y="78" width="152" height="64" rx="6"/>
+  <rect class="node" x="560" y="78" width="152" height="64" rx="6"/>
+  <text class="t-name" x="636" y="107" text-anchor="middle">Match rules</text>
+  <text class="t-sub" x="636" y="126" text-anchor="middle">first match wins</text>
+
+  <polygon class="mask" points="816,62 888,110 816,158 744,110"/>
+  <polygon class="node" points="816,62 888,110 816,158 744,110"/>
+  <text class="t-name" x="816" y="115" text-anchor="middle">Matched?</text>
+
+  <rect class="mask" x="928" y="74" width="156" height="72" rx="6"/>
+  <rect class="node-focal" x="928" y="74" width="156" height="72" rx="6"/>
+  <text class="t-name" x="1006" y="106" text-anchor="middle">Open in browser</text>
+  <text class="t-sub" x="1006" y="126" text-anchor="middle">argv, no shell</text>
+
+  <rect class="mask" x="192" y="224" width="144" height="64" rx="6"/>
+  <rect class="node" x="192" y="224" width="144" height="64" rx="6"/>
+  <text class="t-name" x="264" y="253" text-anchor="middle">Reject</text>
+  <text class="t-sub" x="264" y="272" text-anchor="middle">logged only</text>
+
+  <rect class="mask" x="368" y="224" width="160" height="64" rx="6"/>
+  <rect class="node" x="368" y="224" width="160" height="64" rx="6"/>
+  <text class="t-name" x="448" y="253" text-anchor="middle">Primary browser</text>
+  <text class="t-sub" x="448" y="272" text-anchor="middle">rules paused</text>
+
+  <rect class="mask" x="736" y="224" width="160" height="64" rx="6"/>
+  <rect class="node" x="736" y="224" width="160" height="64" rx="6"/>
+  <text class="t-name" x="816" y="253" text-anchor="middle">Chooser</text>
+  <text class="t-sub" x="816" y="272" text-anchor="middle">press 1–9</text>
+
+  <!-- Legend -->
+  <line class="rule" x1="16" y1="312" x2="1088" y2="312"/>
+  <text class="t-tag" x="16" y="336">LEGEND</text>
+  <line class="e e-accent" x1="88" y1="332" x2="120" y2="332"/>
+  <text class="t-sub" x="128" y="336">a link that matched a rule</text>
+  <line class="e e-dash" x1="344" y1="332" x2="376" y2="332"/>
+  <text class="t-sub" x="384" y="336">saves a rule for next time</text>
+</svg>

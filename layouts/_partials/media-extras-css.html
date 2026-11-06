@@ -1,0 +1,38 @@
+{{- /* Shared styles for the diagram, themed-figure and video shortcodes. Emitted once per page. */ -}}
+{{- if not (.Page.Store.Get "media-extras-css") }}
+{{- .Page.Store.Set "media-extras-css" true }}
+<style>
+  .dg { margin: 2rem 0; }
+  .dg-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+  .dg svg { display: block; width: 100%; height: auto; min-width: 680px; }
+  .dg .mask { fill: var(--ground); }
+  .dg .mask-frame { fill: color-mix(in srgb, var(--text) 3%, var(--ground)); }
+  .dg .node { fill: var(--ground-raised); stroke: var(--line); stroke-width: 1.2; }
+  .dg .node-focal { fill: color-mix(in srgb, var(--brass) 12%, var(--ground-raised)); stroke: var(--brass); stroke-width: 1.8; }
+  .dg .node-store { fill: var(--ground); stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .dg .t-name { fill: var(--text); font: 600 15px var(--body); }
+  .dg .t-sub { fill: var(--muted); font: 12px var(--mono); }
+  .dg .t-label { fill: var(--muted); font: 10.5px var(--mono); letter-spacing: 0.06em; }
+  .dg .t-accent { fill: var(--brass); }
+  .dg .t-tag { fill: var(--muted); font: 9px var(--mono); letter-spacing: 0.12em; }
+  .dg .tag { fill: none; stroke: var(--line); stroke-width: 0.8; }
+  .dg .e { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+  .dg .e-accent { stroke: var(--brass); stroke-width: 2.2; }
+  .dg .e-dash { stroke-dasharray: 5 4; }
+  .dg .m { fill: var(--muted); }
+  .dg .m-accent { fill: var(--brass); }
+  .dg .rule { stroke: var(--line); stroke-width: 0.8; }
+  .dg .lifeline { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+  .dg .activation { fill: color-mix(in srgb, var(--text) 8%, transparent); stroke: var(--muted); stroke-width: 0.8; }
+  .dg .frame { fill: color-mix(in srgb, var(--text) 3%, transparent); stroke: var(--line); stroke-width: 1; }
+  .dg .divider { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 3; }
+
+  .themed > img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  :root[data-theme="dark"] .themed .only-light,
+  :root:not([data-theme="dark"]) .themed .only-dark { display: none; }
+
+  .stats .stat-unit { text-transform: none; }
+
+  .prose video { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #0d1411; }
+</style>
+{{- end }}

@@ -1,0 +1,21 @@
+{{- /*
+  One screenshot in a light and a dark version; shows the one that matches the site's theme.
+  Usage: {{< themed-figure light="images/a-light.png" dark="images/a-dark.png" alt="..." caption="..." >}}
+*/ -}}
+{{- partial "media-extras-css.html" . }}
+{{- $alt := .Get "alt" }}
+{{- $light := resources.Get (.Get "light") }}
+{{- $dark := resources.Get (.Get "dark") }}
+{{- if not (and $light $dark) }}
+  {{- errorf "%s: themed-figure needs light and dark images in assets/" .Page.File.Path }}
+{{- end }}
+{{- $width := .Get "width" | default "1600" }}
+{{- $l := $light.Resize (printf "%sx webp q85" $width) }}
+{{- $d := $dark.Resize (printf "%sx webp q85" $width) }}
+<figure class="themed">
+  <img class="only-light" src="{{ $l.RelPermalink }}" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="{{ $alt }}" loading="lazy">
+  <img class="only-dark" src="{{ $d.RelPermalink }}" width="{{ $d.Width }}" height="{{ $d.Height }}" alt="{{ $alt }}" loading="lazy">
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | $.Page.RenderString }}</figcaption>
+  {{- end }}
+</figure>

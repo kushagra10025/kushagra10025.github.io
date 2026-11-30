@@ -1,0 +1,68 @@
+<svg viewBox="0 0 1040 408" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pf-sync-title pf-sync-desc">
+  <title id="pf-sync-title">Planned website and resume sync</title>
+  <desc id="pf-sync-desc">The YAML data files are the single source: site edits are committed to them and Hugo builds the website from them today; in the plan, a generator also builds the resume PDF from the same files, and an importer reads edits made to the resume back into the YAML.</desc>
+  <defs>
+    <marker id="pf-sync-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m" points="0 0, 8 3, 0 6"/></marker>
+    <marker id="pf-sync-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m-accent" points="0 0, 8 3, 0 6"/></marker>
+  </defs>
+
+  <!-- Connectors -->
+  <path class="e" d="M 216,88 H 592 Q 600,88 600,96 V 148" marker-end="url(#pf-sync-arrow)"/>
+  <line class="e e-dash" x1="216" y1="296" x2="276" y2="296" marker-end="url(#pf-sync-arrow)"/>
+  <path class="e e-dash" d="M 472,296 H 592 Q 600,296 600,288 V 236" marker-end="url(#pf-sync-arrow)"/>
+  <path class="e e-accent" d="M 744,172 H 872 Q 880,172 880,164 V 124" marker-end="url(#pf-sync-arrow-accent)"/>
+  <path class="e e-dash" d="M 744,212 H 872 Q 880,212 880,220 V 260" marker-end="url(#pf-sync-arrow)"/>
+
+  <!-- Arrow labels -->
+  <rect class="mask" x="376" y="68" width="52" height="12" rx="2"/>
+  <text class="t-label" x="402" y="77" text-anchor="middle">COMMIT</text>
+  <rect class="mask" x="508" y="304" width="56" height="12" rx="2"/>
+  <text class="t-label" x="536" y="313" text-anchor="middle">UPDATES</text>
+  <rect class="mask" x="768" y="152" width="80" height="12" rx="2"/>
+  <text class="t-label t-accent" x="808" y="161" text-anchor="middle">HUGO BUILD</text>
+  <rect class="mask" x="768" y="220" width="80" height="12" rx="2"/>
+  <text class="t-label" x="808" y="229" text-anchor="middle">GENERATOR</text>
+
+  <!-- Nodes -->
+  <rect class="mask" x="24" y="56" width="192" height="64" rx="6"/>
+  <rect class="node" x="24" y="56" width="192" height="64" rx="6"/>
+  <text class="t-name" x="120" y="84" text-anchor="middle">Edit the site</text>
+  <text class="t-sub" x="120" y="103" text-anchor="middle">YAML or Markdown</text>
+
+  <rect class="mask" x="24" y="264" width="192" height="64" rx="6"/>
+  <rect class="node" x="24" y="264" width="192" height="64" rx="6"/>
+  <text class="t-name" x="120" y="292" text-anchor="middle">Edit the resume</text>
+  <text class="t-sub" x="120" y="311" text-anchor="middle">resume source</text>
+
+  <rect class="mask" x="280" y="260" width="192" height="72" rx="6"/>
+  <rect class="node" x="280" y="260" width="192" height="72" rx="6"/>
+  <rect class="tag" x="288" y="266" width="56" height="13" rx="2"/>
+  <text class="t-tag" x="316" y="276" text-anchor="middle">PLANNED</text>
+  <text class="t-name" x="376" y="302" text-anchor="middle">Importer</text>
+  <text class="t-sub" x="376" y="320" text-anchor="middle">resume to YAML</text>
+
+  <rect class="mask" x="520" y="152" width="224" height="80" rx="6"/>
+  <rect class="node-focal" x="520" y="152" width="224" height="80" rx="6"/>
+  <text class="t-name" x="632" y="188" text-anchor="middle">data/*.yaml</text>
+  <text class="t-sub" x="632" y="208" text-anchor="middle">roles, titles, skills</text>
+
+  <rect class="mask" x="808" y="56" width="208" height="64" rx="6"/>
+  <rect class="node" x="808" y="56" width="208" height="64" rx="6"/>
+  <text class="t-name" x="912" y="84" text-anchor="middle">Website</text>
+  <text class="t-sub" x="912" y="103" text-anchor="middle">works today</text>
+
+  <rect class="mask" x="808" y="264" width="208" height="72" rx="6"/>
+  <rect class="node" x="808" y="264" width="208" height="72" rx="6"/>
+  <rect class="tag" x="816" y="270" width="56" height="13" rx="2"/>
+  <text class="t-tag" x="844" y="280" text-anchor="middle">PLANNED</text>
+  <text class="t-name" x="912" y="306" text-anchor="middle">Resume PDF</text>
+  <text class="t-sub" x="912" y="324" text-anchor="middle">linked from the site</text>
+
+  <!-- Legend -->
+  <line class="rule" x1="16" y1="360" x2="1024" y2="360"/>
+  <text class="t-tag" x="16" y="388">LEGEND</text>
+  <line class="e" x1="88" y1="384" x2="120" y2="384"/>
+  <text class="t-sub" x="128" y="388">works today</text>
+  <line class="e e-dash" x1="256" y1="384" x2="288" y2="384"/>
+  <text class="t-sub" x="296" y="388">planned</text>
+</svg>

@@ -3,8 +3,20 @@ groups:
   - name: Game Engines
     slot: moss
     icon: engine
-    items: [Unreal Engine, Unity, Godot]
+    items: [Ubisoft Anvil, Unreal Engine 4/5, Unity 6, Godot 4]
   - name: Programming Languages
     slot: ember
     icon: code
-    items: [C++, C#, Python]
+    items: [C++, C#, Python, TypeScript]
+  - name: Creative Suite
+    slot: violet
+    icon: brush
+    items: [Blender, Houdini, Photoshop, Substance 3D, Maya]
+  - name: Frameworks & Libraries
+    slot: moss
+    icon: layers
+    items: [WPF(MVVM), Avalonia(MVVM), WinForms, QT (C++/Python), OpenGL, Dear ImGui, Boost C++]
+  - name: Tools & Softwares
+    slot: ember
+    icon: branch
+    items: [Perforce, Git, Jira, Miro, Confluence, Azure DevOps]

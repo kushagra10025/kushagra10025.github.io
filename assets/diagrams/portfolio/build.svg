@@ -1,0 +1,72 @@
+<svg viewBox="0 0 1040 408" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pf-build-title pf-build-desc">
+  <title id="pf-build-title">How the site is built</title>
+  <desc id="pf-build-desc">Markdown pages, YAML data files, assets and the theme's templates go into a Hugo build that runs in GitHub Actions on every push; Hugo writes the public folder of HTML, CSS and resized WebP images, and the workflow deploys that folder to GitHub Pages.</desc>
+  <defs>
+    <marker id="pf-build-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m" points="0 0, 8 3, 0 6"/></marker>
+    <marker id="pf-build-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m-accent" points="0 0, 8 3, 0 6"/></marker>
+  </defs>
+
+  <!-- Zone -->
+  <rect class="frame" x="312" y="112" width="528" height="160" rx="8"/>
+  <rect class="mask" x="324" y="106" width="196" height="12" rx="2"/>
+  <text class="t-tag" x="328" y="115">GITHUB ACTIONS, ON EVERY PUSH</text>
+
+  <!-- Connectors: four inputs fan into the build -->
+  <path class="e" d="M 232,84 H 288 Q 296,84 296,92 V 160 Q 296,168 304,168 H 336" marker-end="url(#pf-build-arrow)"/>
+  <path class="e" d="M 232,156 H 272 Q 280,156 280,164 V 176 Q 280,184 288,184 H 336" marker-end="url(#pf-build-arrow)"/>
+  <path class="e" d="M 232,228 H 272 Q 280,228 280,220 V 208 Q 280,200 288,200 H 336" marker-end="url(#pf-build-arrow)"/>
+  <path class="e" d="M 232,300 H 288 Q 296,300 296,292 V 224 Q 296,216 304,216 H 336" marker-end="url(#pf-build-arrow)"/>
+  <line class="e" x1="560" y1="192" x2="620" y2="192" marker-end="url(#pf-build-arrow)"/>
+  <line class="e e-accent" x1="808" y1="192" x2="884" y2="192" marker-end="url(#pf-build-arrow-accent)"/>
+
+  <!-- Arrow labels -->
+  <rect class="mask" x="566" y="168" width="48" height="12" rx="2"/>
+  <text class="t-label" x="590" y="177" text-anchor="middle">WRITES</text>
+  <rect class="mask" x="822" y="168" width="48" height="12" rx="2"/>
+  <text class="t-label t-accent" x="846" y="177" text-anchor="middle">DEPLOY</text>
+
+  <!-- Inputs -->
+  <rect class="mask" x="24" y="56" width="208" height="56" rx="6"/>
+  <rect class="node" x="24" y="56" width="208" height="56" rx="6"/>
+  <text class="t-name" x="128" y="80" text-anchor="middle">Content</text>
+  <text class="t-sub" x="128" y="98" text-anchor="middle">content/*.md</text>
+
+  <rect class="mask" x="24" y="128" width="208" height="56" rx="6"/>
+  <rect class="node-focal" x="24" y="128" width="208" height="56" rx="6"/>
+  <text class="t-name" x="128" y="152" text-anchor="middle">Portfolio data</text>
+  <text class="t-sub" x="128" y="170" text-anchor="middle">data/*.yaml</text>
+
+  <rect class="mask" x="24" y="200" width="208" height="56" rx="6"/>
+  <rect class="node" x="24" y="200" width="208" height="56" rx="6"/>
+  <text class="t-name" x="128" y="224" text-anchor="middle">Assets</text>
+  <text class="t-sub" x="128" y="242" text-anchor="middle">images, SVG, video</text>
+
+  <rect class="mask" x="24" y="272" width="208" height="56" rx="6"/>
+  <rect class="node" x="24" y="272" width="208" height="56" rx="6"/>
+  <text class="t-name" x="128" y="296" text-anchor="middle">Theme + overrides</text>
+  <text class="t-sub" x="128" y="314" text-anchor="middle">layouts/, shortcodes</text>
+
+  <!-- Build -->
+  <rect class="mask" x="340" y="152" width="220" height="80" rx="6"/>
+  <rect class="node-focal" x="340" y="152" width="220" height="80" rx="6"/>
+  <text class="t-name" x="450" y="188" text-anchor="middle">Hugo build</text>
+  <text class="t-sub" x="450" y="208" text-anchor="middle">hugo --gc --minify</text>
+
+  <rect class="mask" x="624" y="160" width="184" height="64" rx="6"/>
+  <rect class="node-store" x="624" y="160" width="184" height="64" rx="6"/>
+  <text class="t-name" x="716" y="188" text-anchor="middle">public/</text>
+  <text class="t-sub" x="716" y="207" text-anchor="middle">HTML, CSS, WebP</text>
+
+  <rect class="mask" x="888" y="160" width="136" height="64" rx="6"/>
+  <rect class="node" x="888" y="160" width="136" height="64" rx="6"/>
+  <text class="t-name" x="956" y="188" text-anchor="middle">GitHub Pages</text>
+  <text class="t-sub" x="956" y="207" text-anchor="middle">the live site</text>
+
+  <!-- Legend -->
+  <line class="rule" x1="16" y1="360" x2="1024" y2="360"/>
+  <text class="t-tag" x="16" y="388">LEGEND</text>
+  <line class="e" x1="88" y1="384" x2="120" y2="384"/>
+  <text class="t-sub" x="128" y="388">input to the next step</text>
+  <rect class="node-store" x="320" y="376" width="32" height="16" rx="3"/>
+  <text class="t-sub" x="360" y="388">generated, not committed</text>
+</svg>

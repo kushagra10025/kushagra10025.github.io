@@ -1,4 +1,13 @@
 entries:
-  - name: A Certification
-    issuer: An Issuer
+  - name: Artificial Intelligence and Machine Learning
+    issuer: IBM / SmartBridge
     date: Jul 2022
+  - name: Houdini Procedural Modeling & FX for Films and Games
+    issuer: Rebelway Corporation
+    date: Dec 2020
+  - name: AWS Game Tech Essentials
+    issuer: Amazon Web Services
+    date: Apr 2020
+  - name: AWS Cloud Essentials
+    issuer: Amazon Web Services
+    date: Apr 2020

@@ -8,7 +8,7 @@ titles:
   - title: Skull and Bones
     featured: true
     studio: Ubisoft
-    year: 2024
+    year: 2025 - Present
     platforms: [PC, PS5, XBOX]
     links:
       - label: Steam
@@ -17,6 +17,14 @@ titles:
         url: https://www.ubisoft.com/en-us/game/skull-and-bones
       - label: Moby Games
         url: https://www.mobygames.com/game/217673/skull-and-bones/credits/xbox-series/
+  - title: Godot 4.6
+    featured: true
+    studio: Independent
+    year: 2025
+    platforms: [Cross-Platform]
+    links:
+      - label: Godot
+        url: https://godotengine.org/releases/4.6/#section-epilogue
   - title: Upcoming Work...
     featured: true
   #- title: Some Game

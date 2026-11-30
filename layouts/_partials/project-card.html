@@ -1,0 +1,17 @@
+<article class="card"{{ with .Params.engines }} data-engine="{{ delimit (apply . "urlize" ".") " " }}"{{ end }}{{ with .Params.disciplines }} data-discipline="{{ delimit (apply . "urlize" ".") " " }}"{{ end }}>
+  {{- partial "cover-art.html" . }}
+  <div class="card-text">
+    {{- /* link: false in front matter shows the card without a link, for entries with no page content yet.
+       href: "https://..." sends the card to that address instead of the project page. */ -}}
+    <h3>{{ if .Params.href }}<a href="{{ .Params.href }}" target="_blank" rel="noopener">{{ .Title }}<svg class="ext-icon" viewBox="0 0 24 24" width="0.5em" height="0.5em" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:0.3em;vertical-align:0.35em;opacity:0.6" role="img" aria-label="(opens in a new tab)"><path d="M7 17 17 7M8 7h9v9"/></svg></a>{{ else if eq .Params.link false }}{{ .Title }}{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</h3>
+    {{- $meta := slice }}
+    {{- range slice .Params.role .Params.year .Params.status }}
+    {{- with . }}{{ $meta = $meta | append (string .) }}{{ end }}
+    {{- end }}
+    {{- with $meta }}
+    <p class="meta">{{ delimit . " · " }}</p>
+    {{- end }}
+    <p>{{ .Summary | plainify }}</p>
+    {{- partial "tools.html" . }}
+  </div>
+</article>

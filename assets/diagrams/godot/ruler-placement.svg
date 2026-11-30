@@ -1,0 +1,60 @@
+<svg viewBox="0 0 760 528" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gd-ruler-title gd-ruler-desc">
+  <title id="gd-ruler-title">Where the ruler end lands</title>
+  <desc id="gd-ruler-desc">Each physics frame the ruler casts a ray from the game camera through the cursor; if it hits a collider the end snaps onto that surface, otherwise it uses the floor plane at y = 0 when that is within 50 m or the camera is orthographic, and failing both it uses a plane 5 m along the ray.</desc>
+  <defs>
+    <marker id="gd-ruler-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m" points="0 0, 8 3, 0 6"/></marker>
+    <marker id="gd-ruler-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m-accent" points="0 0, 8 3, 0 6"/></marker>
+  </defs>
+
+  <!-- Connectors -->
+  <line class="e" x1="184" y1="110" x2="252" y2="110" marker-end="url(#gd-ruler-arrow)"/>
+  <line class="e e-accent" x1="416" y1="110" x2="516" y2="110" marker-end="url(#gd-ruler-arrow-accent)"/>
+  <line class="e" x1="336" y1="158" x2="336" y2="218" marker-end="url(#gd-ruler-arrow)"/>
+  <line class="e" x1="416" y1="270" x2="516" y2="270" marker-end="url(#gd-ruler-arrow)"/>
+  <path class="e" d="M 336,318 V 408 Q 336,416 344,416 H 516" marker-end="url(#gd-ruler-arrow)"/>
+
+  <!-- Arrow labels -->
+  <rect class="mask" x="452" y="90" width="28" height="12" rx="2"/>
+  <text class="t-label t-accent" x="466" y="99" text-anchor="middle">YES</text>
+  <rect class="mask" x="344" y="182" width="22" height="12" rx="2"/>
+  <text class="t-label" x="346" y="191">NO</text>
+  <rect class="mask" x="452" y="250" width="28" height="12" rx="2"/>
+  <text class="t-label" x="466" y="259" text-anchor="middle">YES</text>
+  <rect class="mask" x="344" y="352" width="22" height="12" rx="2"/>
+  <text class="t-label" x="346" y="361">NO</text>
+
+  <!-- Nodes -->
+  <rect class="mask" x="24" y="78" width="160" height="64" rx="32"/>
+  <rect class="node" x="24" y="78" width="160" height="64" rx="32"/>
+  <text class="t-name" x="104" y="107" text-anchor="middle">Cursor ray</text>
+  <text class="t-sub" x="104" y="126" text-anchor="middle">from game camera</text>
+
+  <polygon class="mask" points="336,62 416,110 336,158 256,110"/>
+  <polygon class="node" points="336,62 416,110 336,158 256,110"/>
+  <text class="t-name" x="336" y="115" text-anchor="middle">Hits physics?</text>
+
+  <rect class="mask" x="520" y="78" width="216" height="64" rx="6"/>
+  <rect class="node-focal" x="520" y="78" width="216" height="64" rx="6"/>
+  <text class="t-name" x="628" y="107" text-anchor="middle">Snap to surface</text>
+  <text class="t-sub" x="628" y="126" text-anchor="middle">bounds rest on normal</text>
+
+  <polygon class="mask" points="336,222 416,270 336,318 256,270"/>
+  <polygon class="node" points="336,222 416,270 336,318 256,270"/>
+  <text class="t-name" x="336" y="275" text-anchor="middle">Floor near?</text>
+
+  <rect class="mask" x="520" y="238" width="216" height="64" rx="6"/>
+  <rect class="node" x="520" y="238" width="216" height="64" rx="6"/>
+  <text class="t-name" x="628" y="267" text-anchor="middle">Floor point</text>
+  <text class="t-sub" x="628" y="286" text-anchor="middle">y = 0, within 50 m</text>
+
+  <rect class="mask" x="520" y="384" width="216" height="64" rx="6"/>
+  <rect class="node" x="520" y="384" width="216" height="64" rx="6"/>
+  <text class="t-name" x="628" y="413" text-anchor="middle">Camera plane</text>
+  <text class="t-sub" x="628" y="432" text-anchor="middle">5 m along the ray</text>
+
+  <!-- Legend -->
+  <line class="rule" x1="24" y1="480" x2="736" y2="480"/>
+  <text class="t-tag" x="24" y="508">LEGEND</text>
+  <line class="e e-accent" x1="96" y1="504" x2="128" y2="504"/>
+  <text class="t-sub" x="136" y="508">the usual case: the ray hits a collider</text>
+</svg>

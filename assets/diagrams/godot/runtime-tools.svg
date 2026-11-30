@@ -1,0 +1,77 @@
+<svg viewBox="0 0 1040 408" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gd-tools-title gd-tools-desc">
+  <title id="gd-tools-title">Runtime tools in the Game view</title>
+  <desc id="gd-tools-desc">The editor's Game view sends the chosen tool to the running game over the debugger; SceneDebugger hands it to RuntimeToolManager, which also receives the game's input and frame signals and forwards them to the one active tool, either RuntimeNodeSelect or RuntimeRulerTool, both sharing the camera state in RuntimeViewContext.</desc>
+  <defs>
+    <marker id="gd-tools-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m" points="0 0, 8 3, 0 6"/></marker>
+  </defs>
+
+  <!-- Zones -->
+  <rect class="frame" x="16" y="40" width="248" height="296" rx="8"/>
+  <rect class="mask" x="28" y="34" width="112" height="12" rx="2"/>
+  <text class="t-tag" x="32" y="43">EDITOR PROCESS</text>
+  <rect class="frame" x="288" y="40" width="736" height="296" rx="8"/>
+  <rect class="mask" x="300" y="34" width="100" height="12" rx="2"/>
+  <text class="t-tag" x="304" y="43">RUNNING GAME</text>
+
+  <!-- Connectors -->
+  <line class="e" x1="232" y1="124" x2="316" y2="124" marker-end="url(#gd-tools-arrow)"/>
+  <path class="e" d="M 512,124 H 632 Q 640,124 640,132 V 148" marker-end="url(#gd-tools-arrow)"/>
+  <path class="e" d="M 512,268 H 632 Q 640,268 640,260 V 236" marker-end="url(#gd-tools-arrow)"/>
+  <path class="e" d="M 784,172 H 800 Q 808,172 808,164 V 104 Q 808,96 816,96 H 828" marker-end="url(#gd-tools-arrow)"/>
+  <line class="e" x1="784" y1="192" x2="828" y2="192" marker-end="url(#gd-tools-arrow)"/>
+  <path class="e" d="M 784,212 H 800 Q 808,212 808,220 V 280 Q 808,288 816,288 H 828" marker-end="url(#gd-tools-arrow)"/>
+
+  <!-- Arrow labels -->
+  <rect class="mask" x="236" y="102" width="76" height="12" rx="2"/>
+  <text class="t-label" x="274" y="111" text-anchor="middle">ACTIVE TOOL</text>
+  <rect class="mask" x="526" y="102" width="92" height="12" rx="2"/>
+  <text class="t-label" x="572" y="111" text-anchor="middle">SETUP, MODE</text>
+  <rect class="mask" x="522" y="276" width="100" height="12" rx="2"/>
+  <text class="t-label" x="572" y="285" text-anchor="middle">INPUT, FRAMES</text>
+
+  <!-- Nodes -->
+  <rect class="mask" x="40" y="88" width="192" height="72" rx="6"/>
+  <rect class="node" x="40" y="88" width="192" height="72" rx="6"/>
+  <text class="t-name" x="136" y="120" text-anchor="middle">Game view</text>
+  <text class="t-sub" x="136" y="140" text-anchor="middle">select, ruler buttons</text>
+
+  <rect class="mask" x="320" y="88" width="192" height="72" rx="6"/>
+  <rect class="node" x="320" y="88" width="192" height="72" rx="6"/>
+  <text class="t-name" x="416" y="120" text-anchor="middle">SceneDebugger</text>
+  <text class="t-sub" x="416" y="140" text-anchor="middle">message handlers</text>
+
+  <rect class="mask" x="320" y="232" width="192" height="72" rx="6"/>
+  <rect class="node" x="320" y="232" width="192" height="72" rx="6"/>
+  <text class="t-name" x="416" y="264" text-anchor="middle">Root window</text>
+  <text class="t-sub" x="416" y="284" text-anchor="middle">SceneTree signals</text>
+
+  <rect class="mask" x="560" y="152" width="224" height="80" rx="6"/>
+  <rect class="node-focal" x="560" y="152" width="224" height="80" rx="6"/>
+  <rect class="tag" x="568" y="158" width="64" height="13" rx="2"/>
+  <text class="t-tag" x="600" y="168" text-anchor="middle">SINGLETON</text>
+  <text class="t-name" x="672" y="196" text-anchor="middle">RuntimeToolManager</text>
+  <text class="t-sub" x="672" y="216" text-anchor="middle">one active tool</text>
+
+  <rect class="mask" x="832" y="64" width="176" height="64" rx="6"/>
+  <rect class="node" x="832" y="64" width="176" height="64" rx="6"/>
+  <text class="t-name" x="920" y="93" text-anchor="middle">RuntimeViewContext</text>
+  <text class="t-sub" x="920" y="112" text-anchor="middle">camera, pan, zoom</text>
+
+  <rect class="mask" x="832" y="160" width="176" height="64" rx="6"/>
+  <rect class="node" x="832" y="160" width="176" height="64" rx="6"/>
+  <text class="t-name" x="920" y="189" text-anchor="middle">RuntimeNodeSelect</text>
+  <text class="t-sub" x="920" y="208" text-anchor="middle">click to select</text>
+
+  <rect class="mask" x="832" y="256" width="176" height="64" rx="6"/>
+  <rect class="node-focal" x="832" y="256" width="176" height="64" rx="6"/>
+  <text class="t-name" x="920" y="285" text-anchor="middle">RuntimeRulerTool</text>
+  <text class="t-sub" x="920" y="304" text-anchor="middle">drag to measure</text>
+
+  <!-- Legend -->
+  <line class="rule" x1="16" y1="360" x2="1024" y2="360"/>
+  <text class="t-tag" x="16" y="388">LEGEND</text>
+  <line class="e" x1="88" y1="384" x2="120" y2="384"/>
+  <text class="t-sub" x="128" y="388">message or forwarded call</text>
+  <rect class="node-focal" x="344" y="376" width="32" height="16" rx="3"/>
+  <text class="t-sub" x="384" y="388">new in the refactor</text>
+</svg>

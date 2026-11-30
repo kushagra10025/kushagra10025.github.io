@@ -1,0 +1,85 @@
+<svg viewBox="0 0 1040 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gd-s2h-title gd-s2h-desc">
+  <title id="gd-s2h-title">Planned S2H overlay pass in Godot</title>
+  <desc id="gd-s2h-desc">A game script passes the mouse state and debug values to a CompositorEffect, which compiles a compute shader that includes the S2H files and dispatches it after the scene renders; the shader draws S2H text and widgets per pixel and blends them into the colour buffer shown in the Game view, and keeps a small UI state buffer for the next frame.</desc>
+  <defs>
+    <marker id="gd-s2h-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m" points="0 0, 8 3, 0 6"/></marker>
+    <marker id="gd-s2h-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m-accent" points="0 0, 8 3, 0 6"/></marker>
+  </defs>
+
+  <!-- Zones -->
+  <rect class="frame" x="16" y="40" width="496" height="280" rx="8"/>
+  <rect class="mask" x="28" y="34" width="76" height="12" rx="2"/>
+  <text class="t-tag" x="32" y="43">CPU SIDE</text>
+  <rect class="frame" x="568" y="40" width="456" height="280" rx="8"/>
+  <rect class="mask" x="580" y="34" width="36" height="12" rx="2"/>
+  <text class="t-tag" x="584" y="43">GPU</text>
+
+  <!-- Connectors -->
+  <line class="e" x1="216" y1="104" x2="300" y2="104" marker-end="url(#gd-s2h-arrow)"/>
+  <line class="e" x1="400" y1="232" x2="400" y2="144" marker-end="url(#gd-s2h-arrow)"/>
+  <line class="e" x1="496" y1="104" x2="588" y2="104" marker-end="url(#gd-s2h-arrow)"/>
+  <line class="e e-dash" x1="664" y1="140" x2="664" y2="228" marker-end="url(#gd-s2h-arrow)"/>
+  <line class="e e-dash" x1="720" y1="232" x2="720" y2="144" marker-end="url(#gd-s2h-arrow)"/>
+  <line class="e e-accent" x1="792" y1="104" x2="860" y2="104" marker-end="url(#gd-s2h-arrow-accent)"/>
+  <line class="e" x1="936" y1="136" x2="936" y2="228" marker-end="url(#gd-s2h-arrow)"/>
+
+  <!-- Arrow labels -->
+  <rect class="mask" x="234" y="84" width="48" height="12" rx="2"/>
+  <text class="t-label" x="258" y="93" text-anchor="middle">VALUES</text>
+  <rect class="mask" x="408" y="182" width="64" height="12" rx="2"/>
+  <text class="t-label" x="410" y="191">#INCLUDE</text>
+  <rect class="mask" x="512" y="84" width="60" height="12" rx="2"/>
+  <text class="t-label" x="542" y="93" text-anchor="middle">DISPATCH</text>
+  <rect class="mask" x="584" y="178" width="72" height="12" rx="2"/>
+  <text class="t-label" x="654" y="187" text-anchor="end">WRITE STATE</text>
+  <rect class="mask" x="728" y="178" width="72" height="12" rx="2"/>
+  <text class="t-label" x="730" y="187">NEXT FRAME</text>
+  <rect class="mask" x="794" y="84" width="64" height="12" rx="2"/>
+  <text class="t-label t-accent" x="826" y="93" text-anchor="middle">COMPOSITE</text>
+
+  <!-- Nodes -->
+  <rect class="mask" x="32" y="68" width="184" height="72" rx="6"/>
+  <rect class="node" x="32" y="68" width="184" height="72" rx="6"/>
+  <text class="t-name" x="124" y="100" text-anchor="middle">Game script</text>
+  <text class="t-sub" x="124" y="120" text-anchor="middle">GDScript, _process</text>
+
+  <rect class="mask" x="304" y="68" width="192" height="72" rx="6"/>
+  <rect class="node" x="304" y="68" width="192" height="72" rx="6"/>
+  <text class="t-name" x="400" y="100" text-anchor="middle">CompositorEffect</text>
+  <text class="t-sub" x="400" y="120" text-anchor="middle">_render_callback()</text>
+
+  <rect class="mask" x="304" y="236" width="192" height="64" rx="6"/>
+  <rect class="node-store" x="304" y="236" width="192" height="64" rx="6"/>
+  <text class="t-name" x="400" y="264" text-anchor="middle">S2H includes</text>
+  <text class="t-sub" x="400" y="283" text-anchor="middle">s2h_glsl, s2h.hlsl</text>
+
+  <rect class="mask" x="592" y="68" width="200" height="72" rx="6"/>
+  <rect class="node-focal" x="592" y="68" width="200" height="72" rx="6"/>
+  <text class="t-name" x="692" y="100" text-anchor="middle">S2H compute pass</text>
+  <text class="t-sub" x="692" y="120" text-anchor="middle">ContextGather per px</text>
+
+  <rect class="mask" x="592" y="232" width="200" height="64" rx="6"/>
+  <rect class="node-store" x="592" y="232" width="200" height="64" rx="6"/>
+  <text class="t-name" x="692" y="260" text-anchor="middle">UI state buffer</text>
+  <text class="t-sub" x="692" y="279" text-anchor="middle">int4, slider drag</text>
+
+  <rect class="mask" x="864" y="72" width="144" height="64" rx="6"/>
+  <rect class="node" x="864" y="72" width="144" height="64" rx="6"/>
+  <text class="t-name" x="936" y="100" text-anchor="middle">Color buffer</text>
+  <text class="t-sub" x="936" y="119" text-anchor="middle">after the scene</text>
+
+  <rect class="mask" x="864" y="232" width="144" height="64" rx="6"/>
+  <rect class="node" x="864" y="232" width="144" height="64" rx="6"/>
+  <text class="t-name" x="936" y="260" text-anchor="middle">Game view</text>
+  <text class="t-sub" x="936" y="279" text-anchor="middle">on screen</text>
+
+  <!-- Legend -->
+  <line class="rule" x1="16" y1="340" x2="1024" y2="340"/>
+  <text class="t-tag" x="16" y="368">LEGEND</text>
+  <line class="e e-accent" x1="88" y1="364" x2="120" y2="364"/>
+  <text class="t-sub" x="128" y="368">draws the overlay</text>
+  <line class="e e-dash" x1="296" y1="364" x2="328" y2="364"/>
+  <text class="t-sub" x="336" y="368">kept between frames</text>
+  <rect class="node-store" x="512" y="356" width="32" height="16" rx="3"/>
+  <text class="t-sub" x="552" y="368">file or buffer</text>
+</svg>

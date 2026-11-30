@@ -6,14 +6,28 @@ roles:
     location: Pune, MH, IND
     summary: Driving tool development and workflow optimization to streaming content creation and system stability.
     highlights:
-      - Designed and developed automated tools and custom editor utilities, boosting content creation efficiency by 40%.
-      - Maintained live-operation systems enabling runtime in-game event updates with minimal reliance on server/client patches.
+      - stat: 50%
+        label: Efficiency Boost
+        title: Streamlined Content Creation
+        description: Designed and developed automated tools and custom editor utilities to reduce manual tasks.
+      - stat: ZERO
+        label: Client Patches
+        title: Runtime Event and Reward Updates
+        description: Designed and Maintained live-operation systems enabling runtime in-game event updates to ensure stable feature delivery to players.
+      - stat: MULTI
+        label: Branch Integrations
+        title: Build Integrity & Security
+        description: Strictly validated release-specific content across complex branch integrations to prevent data mining of unreleased assets.
   - title: Junior Technical Designer
     company: Ubisoft India
     period: Feb 2024 – Mar 2026
     location: Pune, MH, IND
     summary: Focused on pipeline optimization, rapid prototyping, and cross-functional gameplay implementation.
     highlights:
+      - stat: AAA
+        label: Production Scale
+        title: Systems & Prototypes
+        description: Rapidly prototyped mechanics and interactive systems based on design specifications.
       - Identified pipeline bottlenecks and optimized workflows to improve iteration speed for designers.
       - Supported narrative implementation by collaborating with Cinematic Designers to setup NPC behaviors, dialog flows, and sequences.
       - Collaborated with UI/UX designers to integrate in-game and editor UI systems seamlessly with core gameplay.
@@ -23,13 +37,21 @@ roles:
     location: Pune, MH, IND
     summary: Developed state graphs and optimized animation workflows.
     highlights:
-      - Implemented animation state graphs and rigs across gameplay systems to meet design objectives.
-      - Optimized asset integration workflows between DCC tools and Anvil Engine, cutting iteration speed by 20%.
+      - stat: 20%
+        label: Faster Iteration
+        title: Optimized Anvil Workflows
+        description: Collaborated with Gameplay Programmers and Animators to optimize asset integration workflows between DCC tools and Anvil Engine.
+      - Developed and implemented animation state graphs and rigs across gameplay systems to meet design objectives.
+      - Helped Technical Designers on early stage tooling initiatives.
   - title: Junior Game Developer
     company: Rendered Ideas
     period: Mar 2023 – Jul 2023
     location: Bengaluru, KA, IND
     summary: Optimized low-end device performance and built custom mobile workflow tools.
     highlights:
+      - stat: Live
+        label: App Maintenance
+        title: Platform Compatibility
+        description: Conducted regular maintenance and updates in Analytics and Gameplay for projects live on varioud mobile app stores.
       - Optimized performance and frame rates across low-end devices for multi-platform projects.
       - Developed custom tools to enhance mobile build and testing workflows, reducing development time.

@@ -1,4 +1,6 @@
 # Listed on /projects/ with a completion percentage.
+# Optional link: href (external address, opens in a new tab) or page (a content path such as
+# blog/building-nudgejudge). href wins if both are set.
 projects:
   - name: A Work in Progress
     progress: 40

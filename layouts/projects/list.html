@@ -1,0 +1,40 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</header>
+{{- partial "project-filters.html" . }}
+<h2 class="visually-hidden">All projects</h2>
+<div class="roster roster-all">
+  {{- range .Pages }}
+  {{- partial "project-card.html" . }}
+  {{- end }}
+</div>
+
+{{- with hugo.Data.upcoming.projects }}
+<section class="section" aria-labelledby="upcoming">
+  <header class="section-head">
+    <h2 id="upcoming">Upcoming</h2>
+  </header>
+  <ul class="upcoming">
+    {{- range . }}
+    <li>
+      {{- /* href: external address. page: a content path such as blog/my-post. Neither: plain text. */ -}}
+      {{- $link := .href }}
+      {{- $external := false }}
+      {{- if .href }}{{ $external = true }}
+      {{- else if .page }}
+      {{- $name := .name }}{{ $path := .page }}
+      {{- with site.GetPage $path }}{{ $link = .RelPermalink }}
+      {{- else }}{{ errorf "data/upcoming.yaml: no page at %q for %q" $path $name }}
+      {{- end }}
+      {{- end }}
+      <p>{{ if $link }}<a href="{{ $link }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .name }}{{ if $external }}<svg class="ext-icon" viewBox="0 0 24 24" width="0.6em" height="0.6em" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:0.3em;vertical-align:0.1em;opacity:0.6" role="img" aria-label="(opens in a new tab)"><path d="M7 17 17 7M8 7h9v9"/></svg>{{ end }}</a>{{ else }}{{ .name }}{{ end }}</p>
+      <span class="bar" style="--progress: {{ .progress }}%" aria-hidden="true"></span>
+      <span class="date">{{ .progress }}%</span>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{ end }}
